@@ -41,5 +41,6 @@ bin/
 ### Mac OS ###
 .DS_Store
 
-##Input data
-/input/
+### Input data
+/input/*
+!/input/.gitkeep
