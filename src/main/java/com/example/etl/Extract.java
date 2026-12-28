@@ -51,8 +51,7 @@ public class Extract {
 
         int totalLines = 0;
 
-        try (BufferedReader reader =
-                     Files.newBufferedReader(Path.of(filePath))) {
+        try (BufferedReader reader = Files.newBufferedReader(Path.of(filePath))) {
 
             String line;
 
@@ -85,9 +84,7 @@ public class Extract {
             logger.info("========== EXTRACTION SUMMARY ==========");
             logger.info("Total file lines: {}", totalLines);
             logger.info("Total records: {}", records.size());
-            logger.info("Expected columns per record: {}",
-                    NODEB_COLUMNS.size());
-
+            logger.info("Expected columns per record: {}", NODEB_COLUMNS.size());
             logger.info("========================================");
 
         } catch (IOException e) {
@@ -118,11 +115,9 @@ public class Extract {
                     continue;
                 }
 
-                String columnName =
-                        line.substring(0, separator).trim();
+                String columnName = line.substring(0, separator).trim();
 
-                String value =
-                        line.substring(separator + 1).trim();
+                String value = line.substring(separator + 1).trim();
 
                 // NodeB Name menandakan awal data NodeB baru
                 if (columnName.equals("NodeB Name")) {
@@ -161,21 +156,11 @@ public class Extract {
 
             allRecords.add(nodeBList);
 
-            logger.info(
-                    "Record {} contains {} NodeB data",
-                    i + 1,
-                    nodeBList.size()
-            );
+            logger.info("Record {} contains {} NodeB data", i + 1, nodeBList.size());
 
             for (int j = 0; j < nodeBList.size(); j++) {
 
-                logger.info(
-                        "Record {}, NodeB {}: {} of {} attributes",
-                        i + 1,
-                        j + 1,
-                        nodeBList.get(j).getColumnCount(),
-                        NODEB_COLUMNS.size()
-                );
+                logger.info("Record {}, NodeB {}: {} of {} attributes", i + 1, j + 1, nodeBList.get(j).getColumnCount(), NODEB_COLUMNS.size());
             }
         }
 

@@ -20,6 +20,9 @@ public record NodeBData(
         String sharingTypeOfNodeb,
         Integer cnOperatorIndex,
         Boolean dssNodebFlag,
-        String administrativeState
+        String administrativeState,
+
+        // Menyimpan nilai asli NodeB ID dari TXT
+        String nodebIdRaw
 ) {
 }

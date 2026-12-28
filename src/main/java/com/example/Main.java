@@ -10,8 +10,10 @@ import com.example.etl.Load;
 
 import com.example.model.RawData;
 import com.example.model.NodeBData;
+import com.example.model.ValidationResult;
 
 import com.example.repository.NodeBRepository;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,9 +38,7 @@ public class Main {
             // 3. Parse Records
             List<List<RawData>> allRecords = Extract.parseRecords(records);
 
-            int totalNodeB = allRecords.stream()
-                    .mapToInt(List::size)
-                    .sum();
+            int totalNodeB = allRecords.stream().mapToInt(List::size).sum();
 
             logger.info("========== EXTRACTION RESULT ==========");
             logger.info("Total file records: {}", allRecords.size());
@@ -49,29 +49,38 @@ public class Main {
             List<List<NodeBData>> transformedRecords = Transform.transformRecords(allRecords);
 
             // 5. Validation
-            boolean isValid = Validation.validateRecords(transformedRecords);
+            ValidationResult validationResult = Validation.validateRecords(transformedRecords);
 
-            if (!isValid) {
-                logger.error(
-                        "ETL stopped because validation failed"
+            int totalValid = validationResult.validRecords().size();
+
+            int totalInvalid = validationResult.invalidRecords().size();
+
+            logger.info("========== VALIDATION RESULT ==========");
+            logger.info("Total source records: {}", totalNodeB);
+            logger.info("Total valid records: {}", totalValid);
+            logger.info("Total invalid records: {}", totalInvalid);
+
+            boolean reconciliationPassed = totalNodeB == totalValid + totalInvalid;
+
+            logger.info("Reconciliation check: {}", reconciliationPassed ? "PASSED" : "FAILED");
+
+            if (!reconciliationPassed) {
+                throw new IllegalStateException(
+                        "Validation reconciliation failed"
                 );
-                return;
             }
 
-            logger.info("All data passed validation");
-
             // 6. Load
-            int totalInserted = Load.loadData(transformedRecords);
+            int totalProcessed = Load.loadData(validationResult);
 
-            logger.info("Total data inserted into database: {}", totalInserted);
+            logger.info("Total valid records processed: {}", totalProcessed);
 
-            // Menghitung total data saat ini
-            int currentTotal = NodeBRepository.countAll();
+            // 7. Count current database records
+            NodeBRepository.countAll();
 
             logger.info("========== ETL APPLICATION FINISHED ==========");
 
         } catch (Exception e) {
-
             logger.error("ETL Application Failed", e);
 
         } finally {

@@ -1,14 +1,12 @@
-.gradle
+```gitignore
+.gradle/
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
 
 ### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
+.idea/
 *.iws
 *.iml
 *.ipr
@@ -41,6 +39,19 @@ bin/
 ### Mac OS ###
 .DS_Store
 
-### Input data
+### Input data ###
 /input/*
 !/input/.gitkeep
+
+### Log files ###
+/logs/*
+!/logs/.gitkeep
+
+### Environment and credentials ###
+.env
+.env.*
+!.env.example
+
+### Java compiled files ###
+*.class
+```
