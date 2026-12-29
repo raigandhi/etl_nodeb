@@ -46,7 +46,7 @@ bin/
 ### Log files ###
 /logs/*
 !/logs/.gitkeep
-.log
+*.log
 
 ### Environment and credentials ###
 .env
