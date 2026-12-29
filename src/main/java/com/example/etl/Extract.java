@@ -44,6 +44,7 @@ public class Extract {
             "Administrative state"
     );
 
+
     public static List<String> extractRecords(String filePath) {
 
         List<String> records = new ArrayList<>();
@@ -59,32 +60,21 @@ public class Extract {
 
                 totalLines++;
 
-                // Mendeteksi awal record
-                if (line.startsWith("+++")) {
-
-                    if (!currentRecord.isEmpty()) {
-                        records.add(currentRecord.toString());
-                    }
-
-                    currentRecord.setLength(0);
-                }
-
-                if (!currentRecord.isEmpty() || line.startsWith("+++")) {
-                    currentRecord.append(line)
-                            .append(System.lineSeparator());
-                }
+                // Kumpulkan seluruh isi file.
+                // Pemisahan NodeB dilakukan di parseRecords().
+                currentRecord.append(line)
+                        .append(System.lineSeparator());
             }
 
-            // Menyimpan record terakhir
+            // Simpan seluruh isi file sebagai satu record.
             if (!currentRecord.isEmpty()) {
                 records.add(currentRecord.toString());
             }
 
-            // Ringkasan hasil extraction
             logger.info("========== EXTRACTION SUMMARY ==========");
             logger.info("Total file lines: {}", totalLines);
             logger.info("Total records: {}", records.size());
-            logger.info("Expected columns per record: {}", NODEB_COLUMNS.size());
+            logger.info("Expected columns per NodeB: {}", NODEB_COLUMNS.size());
             logger.info("========================================");
 
         } catch (IOException e) {
@@ -94,6 +84,7 @@ public class Extract {
 
         return records;
     }
+
 
 
     public static List<List<RawData>> parseRecords(List<String> records) {

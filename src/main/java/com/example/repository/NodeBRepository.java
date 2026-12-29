@@ -4,133 +4,202 @@ import com.example.config.JooqConfig;
 import com.example.model.NodeBData;
 
 import org.jooq.DSLContext;
+import org.jooq.Record;
 import org.jooq.impl.DSL;
+import org.jooq.impl.SQLDataType;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.Objects;
 
 public class NodeBRepository {
 
     private static final Logger logger =
             LoggerFactory.getLogger(NodeBRepository.class);
 
-    public static int upsertBatch(List<NodeBData> nodeBList) {
+    private static final org.jooq.Table<?> TABLE =
+            DSL.table("rai_nodeb");
+
+    // Hasil pemrosesan batch
+    public record BatchResult(
+            int inserted,
+            int updated,
+            int skipped
+    ) {}
+
+    // Memproses data menggunakan transaction dari Load.java
+    public static BatchResult processBatch(
+            DSLContext tx,
+            List<NodeBData> nodeBList
+    ) {
 
         if (nodeBList == null || nodeBList.isEmpty()) {
-            logger.warn("No NodeB data to process");
-            return 0;
+            logger.warn("No valid NodeB data to process");
+            return new BatchResult(0, 0, 0);
         }
 
-        logger.info("Starting batch upsert: {} NodeB data",
+        int inserted = 0;
+        int updated = 0;
+        int skipped = 0;
+
+        logger.info("Starting NodeB batch processing: {} records",
                 nodeBList.size());
 
-        DSLContext dsl = JooqConfig.getDSLContext();
+        for (NodeBData data : nodeBList) {
 
-        try {
-            dsl.transaction(configuration -> {
+            // Cari data berdasarkan NodeB ID
+            Record existing = tx.select()
+                    .from(TABLE)
+                    .where(DSL.field("nodeb_id", Long.class)
+                            .eq(data.nodebId()))
+                    .fetchOne();
 
-                DSLContext tx = DSL.using(configuration);
+            // 1. Jika NodeB ID belum ada, INSERT
+            if (existing == null) {
 
-                for (NodeBData data : nodeBList) {
+                insertRecord(tx, data);
+                inserted++;
 
-                    tx.insertInto(DSL.table("rai_nodeb"))
-                            .columns(
-                                    DSL.field("nodeb_name"),
-                                    DSL.field("nodeb_id"),
-                                    DSL.field("subrack_no"),
-                                    DSL.field("subrack_name"),
-                                    DSL.field("slot_no"),
-                                    DSL.field("subsystem_no"),
-                                    DSL.field("iub_trans_bearer_type"),
-                                    DSL.field("ip_trans_apart_ind"),
-                                    DSL.field("iub_trans_delay"),
-                                    DSL.field("satellite_trans_ind"),
-                                    DSL.field("nodeb_protocol_version"),
-                                    DSL.field("resource_management_mode"),
-                                    DSL.field("nodeb_trace_switch"),
-                                    DSL.field("nodeb_host_type"),
-                                    DSL.field("peer_rnc_id"),
-                                    DSL.field("peer_nodeb_id"),
-                                    DSL.field("sharing_type_of_nodeb"),
-                                    DSL.field("cn_operator_index"),
-                                    DSL.field("dss_nodeb_flag"),
-                                    DSL.field("administrative_state")
-                            )
-                            .values(
-                                    data.nodebName(),
-                                    data.nodebId(),
-                                    data.subrackNo(),
-                                    data.subrackName(),
-                                    data.slotNo(),
-                                    data.subsystemNo(),
-                                    data.iubTransBearerType(),
-                                    data.ipTransApartInd(),
-                                    data.iubTransDelay(),
-                                    data.satelliteTransInd(),
-                                    data.nodebProtocolVersion(),
-                                    data.resourceManagementMode(),
-                                    data.nodebTraceSwitch(),
-                                    data.nodebHostType(),
-                                    data.peerRncId(),
-                                    data.peerNodebId(),
-                                    data.sharingTypeOfNodeb(),
-                                    data.cnOperatorIndex(),
-                                    data.dssNodebFlag(),
-                                    data.administrativeState()
-                            )
+                logger.debug("NodeB ID {} inserted", data.nodebId());
 
-                            // Jika nodeb_id sudah ada, lakukan UPDATE
-                            .onDuplicateKeyUpdate()
+            } else {
 
-                            .set(DSL.field("nodeb_name"), data.nodebName())
-                            .set(DSL.field("subrack_no"), data.subrackNo())
-                            .set(DSL.field("subrack_name"), data.subrackName())
-                            .set(DSL.field("slot_no"), data.slotNo())
-                            .set(DSL.field("subsystem_no"), data.subsystemNo())
-                            .set(DSL.field("iub_trans_bearer_type"), data.iubTransBearerType())
-                            .set(DSL.field("ip_trans_apart_ind"), data.ipTransApartInd())
-                            .set(DSL.field("iub_trans_delay"), data.iubTransDelay())
-                            .set(DSL.field("satellite_trans_ind"), data.satelliteTransInd())
-                            .set(DSL.field("nodeb_protocol_version"), data.nodebProtocolVersion())
-                            .set(DSL.field("resource_management_mode"), data.resourceManagementMode())
-                            .set(DSL.field("nodeb_trace_switch"), data.nodebTraceSwitch())
-                            .set(DSL.field("nodeb_host_type"), data.nodebHostType())
-                            .set(DSL.field("peer_rnc_id"), data.peerRncId())
-                            .set(DSL.field("peer_nodeb_id"), data.peerNodebId())
-                            .set(DSL.field("sharing_type_of_nodeb"), data.sharingTypeOfNodeb())
-                            .set(DSL.field("cn_operator_index"), data.cnOperatorIndex())
-                            .set(DSL.field("dss_nodeb_flag"), data.dssNodebFlag())
-                            .set(DSL.field("administrative_state"), data.administrativeState())
-                            .set(DSL.field("imported_at"), DSL.currentTimestamp())
+                // 2. Jika data berbeda, UPDATE
+                if (!isSameData(existing, data)) {
 
-                            .execute();
+                    updateRecord(tx, data);
+                    updated++;
+
+                    logger.debug("NodeB ID {} updated", data.nodebId());
+
+                } else {
+
+                    // 3. Jika data sama, SKIP
+                    markAsSkipped(tx, data.nodebId());
+                    skipped++;
+
+                    logger.debug("NodeB ID {} skipped", data.nodebId());
                 }
-            });
-
-            logger.info(
-                    "Batch upsert completed: {} records processed",
-                    nodeBList.size()
-            );
-
-            return nodeBList.size();
-
-        } catch (Exception e) {
-            logger.error("Batch upsert failed", e);
-
-            throw new RuntimeException(
-                    "Failed to upsert NodeB data", e
-            );
+            }
         }
+
+        logger.info("NodeB batch processing completed: inserted={}, updated={}, skipped={}", inserted, updated, skipped);
+        return new BatchResult(inserted, updated, skipped);
     }
 
+    // INSERT data baru
+    private static void insertRecord(
+            DSLContext tx,
+            NodeBData data
+    ) {
+
+        tx.insertInto(TABLE)
+                .set(DSL.field("nodeb_name", String.class), data.nodebName())
+                .set(DSL.field("nodeb_id", Long.class), data.nodebId())
+                .set(DSL.field("subrack_no", Integer.class), data.subrackNo())
+                .set(DSL.field("subrack_name", String.class), data.subrackName())
+                .set(DSL.field("slot_no", Integer.class), data.slotNo())
+                .set(DSL.field("subsystem_no", Integer.class), data.subsystemNo())
+                .set(DSL.field("iub_trans_bearer_type", String.class), data.iubTransBearerType())
+                .set(DSL.field("ip_trans_apart_ind", String.class), data.ipTransApartInd())
+                .set(DSL.field("iub_trans_delay", Integer.class), data.iubTransDelay())
+                .set(DSL.field("satellite_trans_ind", Boolean.class), data.satelliteTransInd())
+                .set(DSL.field("nodeb_protocol_version", String.class), data.nodebProtocolVersion())
+                .set(DSL.field("resource_management_mode", String.class), data.resourceManagementMode())
+                .set(DSL.field("nodeb_trace_switch", Boolean.class), data.nodebTraceSwitch())
+                .set(DSL.field("nodeb_host_type", String.class), data.nodebHostType())
+                .set(DSL.field("peer_rnc_id", Long.class), data.peerRncId())
+                .set(DSL.field("peer_nodeb_id", Long.class), data.peerNodebId())
+                .set(DSL.field("sharing_type_of_nodeb", String.class), data.sharingTypeOfNodeb())
+                .set(DSL.field("cn_operator_index", Integer.class), data.cnOperatorIndex())
+                .set(DSL.field("dss_nodeb_flag", Boolean.class), data.dssNodebFlag())
+                .set(DSL.field("administrative_state", String.class), data.administrativeState())
+                .set(DSL.field("created_at", SQLDataType.TIMESTAMP), DSL.currentTimestamp())
+                .set(DSL.field("updated_at", SQLDataType.TIMESTAMP), DSL.currentTimestamp())
+                .set(DSL.field("load_status", String.class), "INSERT")
+                .execute();
+    }
+
+    // UPDATE data yang atributnya berubah
+    private static void updateRecord(
+            DSLContext tx,
+            NodeBData data
+    ) {
+
+        tx.update(TABLE)
+                .set(DSL.field("nodeb_name", String.class), data.nodebName())
+                .set(DSL.field("subrack_no", Integer.class), data.subrackNo())
+                .set(DSL.field("subrack_name", String.class), data.subrackName())
+                .set(DSL.field("slot_no", Integer.class), data.slotNo())
+                .set(DSL.field("subsystem_no", Integer.class), data.subsystemNo())
+                .set(DSL.field("iub_trans_bearer_type", String.class), data.iubTransBearerType())
+                .set(DSL.field("ip_trans_apart_ind", String.class), data.ipTransApartInd())
+                .set(DSL.field("iub_trans_delay", Integer.class), data.iubTransDelay())
+                .set(DSL.field("satellite_trans_ind", Boolean.class), data.satelliteTransInd())
+                .set(DSL.field("nodeb_protocol_version", String.class), data.nodebProtocolVersion())
+                .set(DSL.field("resource_management_mode", String.class), data.resourceManagementMode())
+                .set(DSL.field("nodeb_trace_switch", Boolean.class), data.nodebTraceSwitch())
+                .set(DSL.field("nodeb_host_type", String.class), data.nodebHostType())
+                .set(DSL.field("peer_rnc_id", Long.class), data.peerRncId())
+                .set(DSL.field("peer_nodeb_id", Long.class), data.peerNodebId())
+                .set(DSL.field("sharing_type_of_nodeb", String.class), data.sharingTypeOfNodeb())
+                .set(DSL.field("cn_operator_index", Integer.class), data.cnOperatorIndex())
+                .set(DSL.field("dss_nodeb_flag", Boolean.class), data.dssNodebFlag())
+                .set(DSL.field("administrative_state", String.class), data.administrativeState())
+                .set(DSL.field("updated_at", SQLDataType.TIMESTAMP), DSL.currentTimestamp())
+                .set(DSL.field("load_status", String.class), "UPDATE")
+                .where(DSL.field("nodeb_id", Long.class).eq(data.nodebId()))
+                .execute();
+    }
+
+    // SKIP: hanya memperbarui status, bukan atribut dan timestamp
+    private static void markAsSkipped(
+            DSLContext tx,
+            Long nodebId
+    ) {
+
+        tx.update(TABLE)
+                .set(DSL.field("load_status", String.class), "SKIP")
+                .where(DSL.field("nodeb_id", Long.class).eq(nodebId))
+                .execute();
+    }
+
+    // Membandingkan atribut sumber yang tersimpan di tabel utama
+    private static boolean isSameData(
+            Record existing,
+            NodeBData data
+    ) {
+
+        return Objects.equals(existing.get("nodeb_name", String.class), data.nodebName())
+                && Objects.equals(existing.get("subrack_no", Integer.class), data.subrackNo())
+                && Objects.equals(existing.get("subrack_name", String.class), data.subrackName())
+                && Objects.equals(existing.get("slot_no", Integer.class), data.slotNo())
+                && Objects.equals(existing.get("subsystem_no", Integer.class), data.subsystemNo())
+                && Objects.equals(existing.get("iub_trans_bearer_type", String.class), data.iubTransBearerType())
+                && Objects.equals(existing.get("ip_trans_apart_ind", String.class), data.ipTransApartInd())
+                && Objects.equals(existing.get("iub_trans_delay", Integer.class), data.iubTransDelay())
+                && Objects.equals(existing.get("satellite_trans_ind", Boolean.class), data.satelliteTransInd())
+                && Objects.equals(existing.get("nodeb_protocol_version", String.class), data.nodebProtocolVersion())
+                && Objects.equals(existing.get("resource_management_mode", String.class), data.resourceManagementMode())
+                && Objects.equals(existing.get("nodeb_trace_switch", Boolean.class), data.nodebTraceSwitch())
+                && Objects.equals(existing.get("nodeb_host_type", String.class), data.nodebHostType())
+                && Objects.equals(existing.get("peer_rnc_id", Long.class), data.peerRncId())
+                && Objects.equals(existing.get("peer_nodeb_id", Long.class), data.peerNodebId())
+                && Objects.equals(existing.get("sharing_type_of_nodeb", String.class), data.sharingTypeOfNodeb())
+                && Objects.equals(existing.get("cn_operator_index", Integer.class), data.cnOperatorIndex())
+                && Objects.equals(existing.get("dss_nodeb_flag", Boolean.class), data.dssNodebFlag())
+                && Objects.equals(existing.get("administrative_state", String.class), data.administrativeState());
+    }
+
+    // Menghitung jumlah data dalam tabel utama
     public static int countAll() {
 
         DSLContext dsl = JooqConfig.getDSLContext();
 
         try {
-            int total = dsl.fetchCount(DSL.table("rai_nodeb"));
+            int total = dsl.fetchCount(TABLE);
 
             logger.info("Total data currently in database: {}", total);
 

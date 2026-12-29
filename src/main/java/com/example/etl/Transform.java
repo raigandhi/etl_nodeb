@@ -69,7 +69,6 @@ public class Transform {
                 } catch (Exception e) {
 
                     logger.error("Transform failed at Record {}, NodeB {}", i + 1, j + 1, e);
-
                     throw new RuntimeException("Transform failed for Record " + (i + 1) + ", NodeB " + (j + 1), e);
                 }
             }
@@ -85,7 +84,6 @@ public class Transform {
         logger.info("Total records: {}", transformedRecords.size());
         logger.info("Total transformed NodeB: {}", totalNodeB);
         logger.info("=======================================");
-
         return transformedRecords;
     }
 
@@ -104,7 +102,6 @@ public class Transform {
         } catch (NumberFormatException e) {
 
             logger.warn("Record {}, NodeB {}: NodeB ID '{}' is not a valid number", recordNumber, nodeBNumber, value);
-
             return null;
         }
     }

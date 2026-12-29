@@ -9332,3 +9332,2370 @@ jOOQ tip of the day: You don't *have to* map SQL results to POJOs if you're cons
 2026-12-28 13:34:26 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
 2026-12-28 13:34:26 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
 2026-12-28 13:34:26 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 08:15:36 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 08:15:36 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 08:15:42 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 08:15:42 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 08:15:42 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 08:15:42 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 08:15:42 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 08:15:42 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 08:15:42 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: Kotlin users can profit from a variety of convenient extension functions available from the jooq-kotlin module
+
+2026-12-29 08:15:42 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 08:15:43 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 08:15:43 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 08:15:43 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - ========== EXTRACTION SUMMARY ==========
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Total file lines: 1261
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Total records: 3
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Expected columns per record: 20
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - ========================================
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1 contains 20 NodeB data
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 1: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 2: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 3: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 4: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 5: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 6: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 7: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 8: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 9: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 10: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 11: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 12: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 13: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 14: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 15: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 16: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 17: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 18: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 19: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 1, NodeB 20: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2 contains 20 NodeB data
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 1: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 2: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 3: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 4: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 5: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 6: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 7: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 8: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 9: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 10: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 11: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 12: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 13: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 14: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 15: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 16: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 17: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 18: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 19: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 2, NodeB 20: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3 contains 18 NodeB data
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 1: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 2: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 3: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 4: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 5: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 6: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 7: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 8: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 9: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 10: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 11: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 12: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 13: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 14: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 15: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 16: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 17: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.etl.Extract - Record 3, NodeB 18: 20 of 20 attributes
+2026-12-29 08:15:43 INFO  com.example.Main - ========== EXTRACTION RESULT ==========
+2026-12-29 08:15:43 INFO  com.example.Main - Total file records: 3
+2026-12-29 08:15:43 INFO  com.example.Main - Total NodeB data: 58
+2026-12-29 08:15:43 INFO  com.example.Main - =======================================
+2026-12-29 08:15:43 INFO  com.example.etl.Transform - ========== TRANSFORM STARTED ==========
+2026-12-29 08:15:43 INFO  com.example.etl.Transform - Record 1 transformed: 20 NodeB data
+2026-12-29 08:15:43 INFO  com.example.etl.Transform - Record 2 transformed: 20 NodeB data
+2026-12-29 08:15:43 INFO  com.example.etl.Transform - Record 3 transformed: 18 NodeB data
+2026-12-29 08:15:43 INFO  com.example.etl.Transform - ========== TRANSFORM SUMMARY ==========
+2026-12-29 08:15:43 INFO  com.example.etl.Transform - Total records: 3
+2026-12-29 08:15:43 INFO  com.example.etl.Transform - Total transformed NodeB: 58
+2026-12-29 08:15:43 INFO  com.example.etl.Transform - =======================================
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - ========== VALIDATION STARTED ==========
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - ========== DUPLICATE CHECK ==========
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - ========== VALIDATION RESULT ==========
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 1: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 2: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 3: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 4: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 5: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 6: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 7: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 8: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 9: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 10: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 11: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 12: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 13: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 14: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 15: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 16: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 17: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 18: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 19: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 1, NodeB 20: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 1: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 2: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 3: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 4: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 5: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 6: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 7: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 8: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 9: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 10: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 11: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 12: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 13: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 14: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 15: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 16: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 17: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 18: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 19: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 2, NodeB 20: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 1: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 2: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 3: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 4: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 5: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 6: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 7: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 8: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 9: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 10: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 11: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 12: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 13: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 14: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 15: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 16: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 17: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Record 3, NodeB 18: VALID
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - ========== VALIDATION SUMMARY ==========
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Total source records: 58
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Total valid records: 58
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Total invalid records: 0
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - Reconciliation check: PASSED
+2026-12-29 08:15:43 INFO  com.example.etl.Validation - ========================================
+2026-12-29 08:15:43 INFO  com.example.Main - ========== VALIDATION RESULT ==========
+2026-12-29 08:15:43 INFO  com.example.Main - Total source records: 58
+2026-12-29 08:15:43 INFO  com.example.Main - Total valid records: 58
+2026-12-29 08:15:43 INFO  com.example.Main - Total invalid records: 0
+2026-12-29 08:15:43 INFO  com.example.Main - Reconciliation check: PASSED
+2026-12-29 08:15:43 INFO  com.example.etl.Load - ========== LOAD STARTED ==========
+2026-12-29 08:15:43 INFO  com.example.etl.Load - ========== LOAD VALID DATA ==========
+2026-12-29 08:15:43 INFO  com.example.etl.Load - Total valid data to load: 58
+2026-12-29 08:15:43 INFO  c.example.repository.NodeBRepository - Starting batch upsert: 58 NodeB data
+2026-12-29 08:15:44 INFO  c.example.repository.NodeBRepository - Batch upsert completed: 58 records processed
+2026-12-29 08:15:44 INFO  com.example.etl.Load - Total valid records processed: 58
+2026-12-29 08:15:44 INFO  com.example.etl.Load - ========== LOAD INVALID DATA ==========
+2026-12-29 08:15:44 INFO  com.example.etl.Load - No invalid data to save
+2026-12-29 08:15:44 INFO  com.example.etl.Load - ========== LOAD SUMMARY ==========
+2026-12-29 08:15:44 INFO  com.example.etl.Load - Total valid records: 58
+2026-12-29 08:15:44 INFO  com.example.etl.Load - Total invalid records: 0
+2026-12-29 08:15:44 INFO  com.example.etl.Load - Valid records processed: 58
+2026-12-29 08:15:44 INFO  com.example.etl.Load - Invalid records saved: 0
+2026-12-29 08:15:44 INFO  com.example.etl.Load - Total records handled: 58
+2026-12-29 08:15:44 INFO  com.example.etl.Load - ==================================
+2026-12-29 08:15:44 INFO  com.example.etl.Load - ========== LOAD FINISHED ==========
+2026-12-29 08:15:44 INFO  com.example.Main - Total valid records processed: 58
+2026-12-29 08:15:45 INFO  c.example.repository.NodeBRepository - Total data currently in database: 58
+2026-12-29 08:15:45 INFO  com.example.Main - ========== ETL APPLICATION FINISHED ==========
+2026-12-29 08:15:45 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 08:15:45 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 08:15:45 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 08:16:58 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 08:16:58 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 08:17:03 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 08:17:03 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 08:17:03 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 08:17:04 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 08:17:04 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 08:17:04 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 08:17:04 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: Client side computed columns are very useful if you have redundant behaviour in your queries and data: https://www.jooq.org/doc/latest/manual/code-generation/codegen-advanced/codegen-config-database/codegen-database-forced-types/codegen-database-forced-types-computed/
+
+2026-12-29 08:17:05 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 08:17:05 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 08:17:05 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 08:17:05 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - ========== EXTRACTION SUMMARY ==========
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Total file lines: 1261
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Total records: 3
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Expected columns per record: 20
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - ========================================
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1 contains 20 NodeB data
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 1: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 2: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 3: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 4: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 5: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 6: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 7: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 8: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 9: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 10: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 11: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 12: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 13: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 14: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 15: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 16: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 17: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 18: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 19: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 1, NodeB 20: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2 contains 20 NodeB data
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 1: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 2: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 3: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 4: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 5: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 6: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 7: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 8: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 9: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 10: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 11: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 12: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 13: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 14: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 15: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 16: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 17: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 18: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 19: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 2, NodeB 20: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3 contains 18 NodeB data
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 1: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 2: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 3: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 4: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 5: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 6: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 7: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 8: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 9: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 10: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 11: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 12: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 13: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 14: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 15: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 16: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 17: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.etl.Extract - Record 3, NodeB 18: 20 of 20 attributes
+2026-12-29 08:17:05 INFO  com.example.Main - ========== EXTRACTION RESULT ==========
+2026-12-29 08:17:05 INFO  com.example.Main - Total file records: 3
+2026-12-29 08:17:05 INFO  com.example.Main - Total NodeB data: 58
+2026-12-29 08:17:05 INFO  com.example.Main - =======================================
+2026-12-29 08:17:05 INFO  com.example.etl.Transform - ========== TRANSFORM STARTED ==========
+2026-12-29 08:17:05 INFO  com.example.etl.Transform - Record 1 transformed: 20 NodeB data
+2026-12-29 08:17:05 INFO  com.example.etl.Transform - Record 2 transformed: 20 NodeB data
+2026-12-29 08:17:05 INFO  com.example.etl.Transform - Record 3 transformed: 18 NodeB data
+2026-12-29 08:17:05 INFO  com.example.etl.Transform - ========== TRANSFORM SUMMARY ==========
+2026-12-29 08:17:05 INFO  com.example.etl.Transform - Total records: 3
+2026-12-29 08:17:05 INFO  com.example.etl.Transform - Total transformed NodeB: 58
+2026-12-29 08:17:05 INFO  com.example.etl.Transform - =======================================
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - ========== VALIDATION STARTED ==========
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - ========== DUPLICATE CHECK ==========
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - ========== VALIDATION RESULT ==========
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 1: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 2: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 3: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 4: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 5: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 6: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 7: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 8: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 9: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 10: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 11: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 12: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 13: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 14: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 15: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 16: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 17: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 18: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 19: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 1, NodeB 20: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 1: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 2: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 3: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 4: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 5: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 6: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 7: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 8: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 9: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 10: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 11: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 12: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 13: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 14: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 15: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 16: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 17: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 18: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 19: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 2, NodeB 20: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 1: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 2: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 3: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 4: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 5: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 6: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 7: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 8: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 9: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 10: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 11: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 12: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 13: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 14: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 15: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 16: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 17: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Record 3, NodeB 18: VALID
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - ========== VALIDATION SUMMARY ==========
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Total source records: 58
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Total valid records: 58
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Total invalid records: 0
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - Reconciliation check: PASSED
+2026-12-29 08:17:05 INFO  com.example.etl.Validation - ========================================
+2026-12-29 08:17:05 INFO  com.example.Main - ========== VALIDATION RESULT ==========
+2026-12-29 08:17:05 INFO  com.example.Main - Total source records: 58
+2026-12-29 08:17:05 INFO  com.example.Main - Total valid records: 58
+2026-12-29 08:17:05 INFO  com.example.Main - Total invalid records: 0
+2026-12-29 08:17:05 INFO  com.example.Main - Reconciliation check: PASSED
+2026-12-29 08:17:05 INFO  com.example.etl.Load - ========== LOAD STARTED ==========
+2026-12-29 08:17:05 INFO  com.example.etl.Load - ========== LOAD VALID DATA ==========
+2026-12-29 08:17:05 INFO  com.example.etl.Load - Total valid data to load: 58
+2026-12-29 08:17:05 INFO  c.example.repository.NodeBRepository - Starting batch upsert: 58 NodeB data
+2026-12-29 08:17:06 INFO  c.example.repository.NodeBRepository - Batch upsert completed: 58 records processed
+2026-12-29 08:17:06 INFO  com.example.etl.Load - Total valid records processed: 58
+2026-12-29 08:17:06 INFO  com.example.etl.Load - ========== LOAD INVALID DATA ==========
+2026-12-29 08:17:06 INFO  com.example.etl.Load - No invalid data to save
+2026-12-29 08:17:06 INFO  com.example.etl.Load - ========== LOAD SUMMARY ==========
+2026-12-29 08:17:06 INFO  com.example.etl.Load - Total valid records: 58
+2026-12-29 08:17:06 INFO  com.example.etl.Load - Total invalid records: 0
+2026-12-29 08:17:06 INFO  com.example.etl.Load - Valid records processed: 58
+2026-12-29 08:17:06 INFO  com.example.etl.Load - Invalid records saved: 0
+2026-12-29 08:17:06 INFO  com.example.etl.Load - Total records handled: 58
+2026-12-29 08:17:06 INFO  com.example.etl.Load - ==================================
+2026-12-29 08:17:06 INFO  com.example.etl.Load - ========== LOAD FINISHED ==========
+2026-12-29 08:17:06 INFO  com.example.Main - Total valid records processed: 58
+2026-12-29 08:17:07 INFO  c.example.repository.NodeBRepository - Total data currently in database: 58
+2026-12-29 08:17:07 INFO  com.example.Main - ========== ETL APPLICATION FINISHED ==========
+2026-12-29 08:17:07 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 08:17:07 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 08:17:07 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 08:18:16 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 08:18:16 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 08:18:21 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 08:18:21 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 08:18:21 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 08:18:22 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 08:18:22 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 08:18:22 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 08:18:22 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: A NoClassDefFoundError or ClassNotFoundException is often a sign that your jOOQ code is generated with a different version of jOOQ than runtime library you're using
+
+2026-12-29 08:18:22 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 08:18:22 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 08:18:22 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 08:18:22 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - ========== EXTRACTION SUMMARY ==========
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Total file lines: 1261
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Total records: 3
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Expected columns per record: 20
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - ========================================
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1 contains 20 NodeB data
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 1: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 2: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 3: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 4: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 5: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 6: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 7: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 8: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 9: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 10: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 11: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 12: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 13: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 14: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 15: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 16: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 17: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 18: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 19: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 1, NodeB 20: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2 contains 20 NodeB data
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 1: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 2: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 3: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 4: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 5: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 6: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 7: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 8: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 9: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 10: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 11: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 12: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 13: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 14: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 15: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 16: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 17: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 18: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 19: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 2, NodeB 20: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3 contains 18 NodeB data
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 1: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 2: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 3: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 4: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 5: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 6: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 7: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 8: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 9: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 10: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 11: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 12: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 13: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 14: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 15: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 16: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 17: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.etl.Extract - Record 3, NodeB 18: 20 of 20 attributes
+2026-12-29 08:18:22 INFO  com.example.Main - ========== EXTRACTION RESULT ==========
+2026-12-29 08:18:22 INFO  com.example.Main - Total file records: 3
+2026-12-29 08:18:22 INFO  com.example.Main - Total NodeB data: 58
+2026-12-29 08:18:22 INFO  com.example.Main - =======================================
+2026-12-29 08:18:22 INFO  com.example.etl.Transform - ========== TRANSFORM STARTED ==========
+2026-12-29 08:18:22 WARN  com.example.etl.Transform - Record 1, NodeB 4: NodeB ID 'AAAI' is not a valid number
+2026-12-29 08:18:22 INFO  com.example.etl.Transform - Record 1 transformed: 20 NodeB data
+2026-12-29 08:18:22 INFO  com.example.etl.Transform - Record 2 transformed: 20 NodeB data
+2026-12-29 08:18:22 INFO  com.example.etl.Transform - Record 3 transformed: 18 NodeB data
+2026-12-29 08:18:22 INFO  com.example.etl.Transform - ========== TRANSFORM SUMMARY ==========
+2026-12-29 08:18:22 INFO  com.example.etl.Transform - Total records: 3
+2026-12-29 08:18:22 INFO  com.example.etl.Transform - Total transformed NodeB: 58
+2026-12-29 08:18:22 INFO  com.example.etl.Transform - =======================================
+2026-12-29 08:18:22 INFO  com.example.etl.Validation - ========== VALIDATION STARTED ==========
+2026-12-29 08:18:22 INFO  com.example.etl.Validation - ========== DUPLICATE CHECK ==========
+2026-12-29 08:18:23 WARN  com.example.etl.Validation - NodeB ID 7097 has conflicting records: 2 records
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - ========== VALIDATION RESULT ==========
+2026-12-29 08:18:23 WARN  com.example.etl.Validation - Record 1, NodeB 1: INVALID - NodeB ID is null or empty
+2026-12-29 08:18:23 WARN  com.example.etl.Validation - Record 1, NodeB 2: INVALID - Conflicting data detected for NodeB ID: 7097
+2026-12-29 08:18:23 WARN  com.example.etl.Validation - Record 1, NodeB 3: INVALID - Conflicting data detected for NodeB ID: 7097
+2026-12-29 08:18:23 WARN  com.example.etl.Validation - Record 1, NodeB 4: INVALID - NodeB ID is not a valid number: AAAI
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 5: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 6: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 7: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 8: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 9: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 10: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 11: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 12: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 13: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 14: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 15: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 16: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 17: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 18: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 19: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 1, NodeB 20: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 1: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 2: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 3: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 4: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 5: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 6: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 7: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 8: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 9: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 10: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 11: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 12: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 13: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 14: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 15: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 16: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 17: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 18: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 19: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 2, NodeB 20: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 1: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 2: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 3: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 4: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 5: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 6: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 7: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 8: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 9: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 10: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 11: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 12: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 13: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 14: VALID
+2026-12-29 08:18:23 WARN  com.example.etl.Validation - Record 3, NodeB 15: INVALID - NodeB Name is empty or null
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 16: VALID
+2026-12-29 08:18:23 WARN  com.example.etl.Validation - Record 3, NodeB 17: INVALID - Administrative state is empty or null
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Record 3, NodeB 18: VALID
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - ========== VALIDATION SUMMARY ==========
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Total source records: 58
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Total valid records: 52
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Total invalid records: 6
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - Reconciliation check: PASSED
+2026-12-29 08:18:23 INFO  com.example.etl.Validation - ========================================
+2026-12-29 08:18:23 INFO  com.example.Main - ========== VALIDATION RESULT ==========
+2026-12-29 08:18:23 INFO  com.example.Main - Total source records: 58
+2026-12-29 08:18:23 INFO  com.example.Main - Total valid records: 52
+2026-12-29 08:18:23 INFO  com.example.Main - Total invalid records: 6
+2026-12-29 08:18:23 INFO  com.example.Main - Reconciliation check: PASSED
+2026-12-29 08:18:23 INFO  com.example.etl.Load - ========== LOAD STARTED ==========
+2026-12-29 08:18:23 INFO  com.example.etl.Load - ========== LOAD VALID DATA ==========
+2026-12-29 08:18:23 INFO  com.example.etl.Load - Total valid data to load: 52
+2026-12-29 08:18:23 INFO  c.example.repository.NodeBRepository - Starting batch upsert: 52 NodeB data
+2026-12-29 08:18:24 INFO  c.example.repository.NodeBRepository - Batch upsert completed: 52 records processed
+2026-12-29 08:18:24 INFO  com.example.etl.Load - Total valid records processed: 52
+2026-12-29 08:18:24 INFO  com.example.etl.Load - ========== LOAD INVALID DATA ==========
+2026-12-29 08:18:24 INFO  com.example.etl.Load - Total invalid data to save: 6
+2026-12-29 08:18:24 INFO  c.e.r.InvalidNodeBRepository - Starting invalid data insertion: 6 records
+2026-12-29 08:18:24 INFO  c.e.r.InvalidNodeBRepository - Invalid data insertion completed: 6 records saved
+2026-12-29 08:18:24 INFO  com.example.etl.Load - Total invalid records saved: 6
+2026-12-29 08:18:24 INFO  com.example.etl.Load - ========== LOAD SUMMARY ==========
+2026-12-29 08:18:24 INFO  com.example.etl.Load - Total valid records: 52
+2026-12-29 08:18:24 INFO  com.example.etl.Load - Total invalid records: 6
+2026-12-29 08:18:24 INFO  com.example.etl.Load - Valid records processed: 52
+2026-12-29 08:18:24 INFO  com.example.etl.Load - Invalid records saved: 6
+2026-12-29 08:18:24 INFO  com.example.etl.Load - Total records handled: 58
+2026-12-29 08:18:24 INFO  com.example.etl.Load - ==================================
+2026-12-29 08:18:24 INFO  com.example.etl.Load - ========== LOAD FINISHED ==========
+2026-12-29 08:18:24 INFO  com.example.Main - Total valid records processed: 52
+2026-12-29 08:18:24 INFO  c.example.repository.NodeBRepository - Total data currently in database: 52
+2026-12-29 08:18:24 INFO  com.example.Main - ========== ETL APPLICATION FINISHED ==========
+2026-12-29 08:18:24 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 08:18:24 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 08:18:24 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 08:46:14 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 08:46:14 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 08:46:20 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 08:46:20 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 08:46:20 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 08:46:20 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 08:46:20 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 08:46:20 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 08:46:20 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: You can extend jOOQ with alternative syntax using plain SQL templating: https://www.jooq.org/doc/latest/manual/sql-building/plain-sql-templating/
+
+2026-12-29 08:46:20 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 08:46:20 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 08:46:20 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 08:46:20 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - ========== EXTRACTION SUMMARY ==========
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Total file lines: 1261
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Total records: 3
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Expected columns per record: 20
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - ========================================
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1 contains 20 NodeB data
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 1: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 2: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 3: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 4: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 5: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 6: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 7: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 8: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 9: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 10: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 11: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 12: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 13: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 14: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 15: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 16: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 17: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 18: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 19: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 1, NodeB 20: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 2 contains 20 NodeB data
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 2, NodeB 1: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 2, NodeB 2: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 2, NodeB 3: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 2, NodeB 4: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 2, NodeB 5: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 2, NodeB 6: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 2, NodeB 7: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 2, NodeB 8: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 2, NodeB 9: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 2, NodeB 10: 20 of 20 attributes
+2026-12-29 08:46:20 INFO  com.example.etl.Extract - Record 2, NodeB 11: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 2, NodeB 12: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 2, NodeB 13: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 2, NodeB 14: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 2, NodeB 15: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 2, NodeB 16: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 2, NodeB 17: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 2, NodeB 18: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 2, NodeB 19: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 2, NodeB 20: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3 contains 18 NodeB data
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 1: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 2: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 3: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 4: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 5: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 6: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 7: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 8: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 9: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 10: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 11: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 12: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 13: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 14: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 15: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 16: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 17: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.etl.Extract - Record 3, NodeB 18: 20 of 20 attributes
+2026-12-29 08:46:21 INFO  com.example.Main - ========== EXTRACTION RESULT ==========
+2026-12-29 08:46:21 INFO  com.example.Main - Total file records: 3
+2026-12-29 08:46:21 INFO  com.example.Main - Total NodeB data: 58
+2026-12-29 08:46:21 INFO  com.example.Main - =======================================
+2026-12-29 08:46:21 INFO  com.example.etl.Transform - ========== TRANSFORM STARTED ==========
+2026-12-29 08:46:21 WARN  com.example.etl.Transform - Record 1, NodeB 4: NodeB ID 'AAAI' is not a valid number
+2026-12-29 08:46:21 INFO  com.example.etl.Transform - Record 1 transformed: 20 NodeB data
+2026-12-29 08:46:21 INFO  com.example.etl.Transform - Record 2 transformed: 20 NodeB data
+2026-12-29 08:46:21 INFO  com.example.etl.Transform - Record 3 transformed: 18 NodeB data
+2026-12-29 08:46:21 INFO  com.example.etl.Transform - ========== TRANSFORM SUMMARY ==========
+2026-12-29 08:46:21 INFO  com.example.etl.Transform - Total records: 3
+2026-12-29 08:46:21 INFO  com.example.etl.Transform - Total transformed NodeB: 58
+2026-12-29 08:46:21 INFO  com.example.etl.Transform - =======================================
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - ========== VALIDATION STARTED ==========
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - ========== DUPLICATE CHECK ==========
+2026-12-29 08:46:21 WARN  com.example.etl.Validation - NodeB ID 7097 has conflicting records: 2 records
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - ========== VALIDATION RESULT ==========
+2026-12-29 08:46:21 WARN  com.example.etl.Validation - Record 1, NodeB 1: INVALID - NodeB ID is null or empty
+2026-12-29 08:46:21 WARN  com.example.etl.Validation - Record 1, NodeB 2: INVALID - Conflicting data detected for NodeB ID: 7097
+2026-12-29 08:46:21 WARN  com.example.etl.Validation - Record 1, NodeB 3: INVALID - Conflicting data detected for NodeB ID: 7097
+2026-12-29 08:46:21 WARN  com.example.etl.Validation - Record 1, NodeB 4: INVALID - NodeB ID is not a valid number: AAAI
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 5: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 6: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 7: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 8: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 9: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 10: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 11: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 12: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 13: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 14: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 15: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 16: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 17: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 18: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 19: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 1, NodeB 20: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 1: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 2: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 3: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 4: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 5: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 6: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 7: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 8: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 9: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 10: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 11: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 12: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 13: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 14: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 15: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 16: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 17: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 18: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 19: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 2, NodeB 20: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 1: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 2: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 3: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 4: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 5: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 6: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 7: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 8: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 9: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 10: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 11: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 12: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 13: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 14: VALID
+2026-12-29 08:46:21 WARN  com.example.etl.Validation - Record 3, NodeB 15: INVALID - NodeB Name is empty or null
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 16: VALID
+2026-12-29 08:46:21 WARN  com.example.etl.Validation - Record 3, NodeB 17: INVALID - Administrative state is empty or null
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Record 3, NodeB 18: VALID
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - ========== VALIDATION SUMMARY ==========
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Total source records: 58
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Total valid records: 52
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Total invalid records: 6
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - Reconciliation check: PASSED
+2026-12-29 08:46:21 INFO  com.example.etl.Validation - ========================================
+2026-12-29 08:46:21 INFO  com.example.Main - ========== VALIDATION RESULT ==========
+2026-12-29 08:46:21 INFO  com.example.Main - Total source records: 58
+2026-12-29 08:46:21 INFO  com.example.Main - Total valid records: 52
+2026-12-29 08:46:21 INFO  com.example.Main - Total invalid records: 6
+2026-12-29 08:46:21 INFO  com.example.Main - Reconciliation check: PASSED
+2026-12-29 08:46:21 INFO  com.example.etl.Load - ========== LOAD STARTED ==========
+2026-12-29 08:46:21 INFO  com.example.etl.Load - ========== LOAD VALID DATA ==========
+2026-12-29 08:46:21 INFO  com.example.etl.Load - Total valid data to load: 52
+2026-12-29 08:46:21 INFO  c.example.repository.NodeBRepository - Starting batch upsert: 52 NodeB data
+2026-12-29 08:46:22 INFO  c.example.repository.NodeBRepository - Batch upsert completed: 52 records processed
+2026-12-29 08:46:22 INFO  com.example.etl.Load - Total valid records processed: 52
+2026-12-29 08:46:22 INFO  com.example.etl.Load - ========== LOAD INVALID DATA ==========
+2026-12-29 08:46:22 INFO  com.example.etl.Load - Total invalid data to save: 6
+2026-12-29 08:46:22 INFO  c.e.r.InvalidNodeBRepository - Starting invalid data insertion: 6 records
+2026-12-29 08:46:22 INFO  c.e.r.InvalidNodeBRepository - Invalid data insertion completed: 6 records saved
+2026-12-29 08:46:22 INFO  com.example.etl.Load - Total invalid records saved: 6
+2026-12-29 08:46:22 INFO  com.example.etl.Load - ========== LOAD SUMMARY ==========
+2026-12-29 08:46:22 INFO  com.example.etl.Load - Total valid records: 52
+2026-12-29 08:46:22 INFO  com.example.etl.Load - Total invalid records: 6
+2026-12-29 08:46:22 INFO  com.example.etl.Load - Valid records processed: 52
+2026-12-29 08:46:22 INFO  com.example.etl.Load - Invalid records saved: 6
+2026-12-29 08:46:22 INFO  com.example.etl.Load - Total records handled: 58
+2026-12-29 08:46:22 INFO  com.example.etl.Load - ==================================
+2026-12-29 08:46:22 INFO  com.example.etl.Load - ========== LOAD FINISHED ==========
+2026-12-29 08:46:22 INFO  com.example.Main - Total valid records processed: 52
+2026-12-29 08:46:23 INFO  c.example.repository.NodeBRepository - Total data currently in database: 52
+2026-12-29 08:46:23 INFO  com.example.Main - ========== ETL APPLICATION FINISHED ==========
+2026-12-29 08:46:23 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 08:46:23 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 08:46:23 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 09:52:46 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 09:52:46 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 09:52:51 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 09:52:51 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 09:52:51 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 09:52:56 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 09:52:56 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 09:52:57 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 09:52:57 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: For dynamic SQL, DSL.noCondition() helps create optional conditions, just like DSL.noField() helps create optional fields in the fluent API.
+
+2026-12-29 09:52:57 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 09:52:57 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 09:52:57 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 09:52:57 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 09:52:57 ERROR com.example.etl.Extract - Failed to read TXT file: input/DTE - Technical Test - Copy.txt
+java.nio.file.NoSuchFileException: input\DTE - Technical Test - Copy.txt
+	at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:85)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+	at java.base/sun.nio.fs.WindowsFileSystemProvider.newByteChannel(WindowsFileSystemProvider.java:236)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432)
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:422)
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160)
+	at java.base/java.nio.file.Files.newBufferedReader(Files.java:2922)
+	at java.base/java.nio.file.Files.newBufferedReader(Files.java:2955)
+	at com.example.etl.Extract.extractRecords(Extract.java:54)
+	at com.example.Main.main(Main.java:36)
+2026-12-29 09:52:57 ERROR com.example.Main - ETL Application Failed
+java.lang.RuntimeException: Extraction failed
+	at com.example.etl.Extract.extractRecords(Extract.java:92)
+	at com.example.Main.main(Main.java:36)
+Caused by: java.nio.file.NoSuchFileException: input\DTE - Technical Test - Copy.txt
+	at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:85)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+	at java.base/sun.nio.fs.WindowsFileSystemProvider.newByteChannel(WindowsFileSystemProvider.java:236)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432)
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:422)
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160)
+	at java.base/java.nio.file.Files.newBufferedReader(Files.java:2922)
+	at java.base/java.nio.file.Files.newBufferedReader(Files.java:2955)
+	at com.example.etl.Extract.extractRecords(Extract.java:54)
+	... 1 common frames omitted
+2026-12-29 09:52:57 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 09:52:57 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 09:52:57 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 09:53:30 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 09:53:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 09:53:36 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 09:53:36 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 09:53:36 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 09:53:36 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 09:53:36 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 09:53:37 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 09:53:37 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: You don't have to use jOOQ's DSL. You can use all of jOOQ's API with native SQL as well: https://blog.jooq.org/using-java-13-text-blocks-for-plain-sql-with-jooq/
+
+2026-12-29 09:53:37 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 09:53:37 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 09:53:37 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 09:53:37 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - ========== EXTRACTION SUMMARY ==========
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Total file lines: 1261
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Total records: 3
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Expected columns per record: 20
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - ========================================
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1 contains 20 NodeB data
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 1: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 2: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 3: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 4: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 5: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 6: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 7: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 8: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 9: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 10: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 11: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 12: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 13: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 14: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 15: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 16: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 17: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 18: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 19: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 1, NodeB 20: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2 contains 20 NodeB data
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 1: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 2: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 3: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 4: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 5: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 6: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 7: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 8: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 9: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 10: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 11: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 12: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 13: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 14: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 15: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 16: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 17: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 18: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 19: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 2, NodeB 20: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3 contains 18 NodeB data
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 1: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 2: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 3: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 4: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 5: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 6: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 7: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 8: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 9: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 10: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 11: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 12: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 13: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 14: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 15: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 16: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 17: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.etl.Extract - Record 3, NodeB 18: 20 of 20 attributes
+2026-12-29 09:53:37 INFO  com.example.Main - ========== EXTRACTION RESULT ==========
+2026-12-29 09:53:37 INFO  com.example.Main - Total file records: 3
+2026-12-29 09:53:37 INFO  com.example.Main - Total NodeB data: 58
+2026-12-29 09:53:37 INFO  com.example.Main - =======================================
+2026-12-29 09:53:37 INFO  com.example.etl.Transform - ========== TRANSFORM STARTED ==========
+2026-12-29 09:53:37 WARN  com.example.etl.Transform - Record 1, NodeB 4: NodeB ID 'AAAI' is not a valid number
+2026-12-29 09:53:37 INFO  com.example.etl.Transform - Record 1 transformed: 20 NodeB data
+2026-12-29 09:53:37 INFO  com.example.etl.Transform - Record 2 transformed: 20 NodeB data
+2026-12-29 09:53:37 INFO  com.example.etl.Transform - Record 3 transformed: 18 NodeB data
+2026-12-29 09:53:37 INFO  com.example.etl.Transform - ========== TRANSFORM SUMMARY ==========
+2026-12-29 09:53:37 INFO  com.example.etl.Transform - Total records: 3
+2026-12-29 09:53:37 INFO  com.example.etl.Transform - Total transformed NodeB: 58
+2026-12-29 09:53:37 INFO  com.example.etl.Transform - =======================================
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - ========== VALIDATION STARTED ==========
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - ========== DUPLICATE CHECK ==========
+2026-12-29 09:53:37 WARN  com.example.etl.Validation - NodeB ID 7097 has conflicting records: 2 records
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - ========== VALIDATION RESULT ==========
+2026-12-29 09:53:37 WARN  com.example.etl.Validation - Record 1, NodeB 1: INVALID - NodeB ID is null or empty
+2026-12-29 09:53:37 WARN  com.example.etl.Validation - Record 1, NodeB 2: INVALID - Conflicting data detected for NodeB ID: 7097
+2026-12-29 09:53:37 WARN  com.example.etl.Validation - Record 1, NodeB 3: INVALID - Conflicting data detected for NodeB ID: 7097
+2026-12-29 09:53:37 WARN  com.example.etl.Validation - Record 1, NodeB 4: INVALID - NodeB ID is not a valid number: AAAI
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 5: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 6: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 7: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 8: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 9: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 10: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 11: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 12: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 13: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 14: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 15: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 16: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 17: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 18: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 19: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 1, NodeB 20: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 1: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 2: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 3: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 4: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 5: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 6: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 7: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 8: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 9: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 10: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 11: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 12: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 13: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 14: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 15: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 16: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 17: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 18: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 19: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 2, NodeB 20: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 1: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 2: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 3: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 4: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 5: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 6: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 7: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 8: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 9: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 10: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 11: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 12: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 13: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 14: VALID
+2026-12-29 09:53:37 WARN  com.example.etl.Validation - Record 3, NodeB 15: INVALID - NodeB Name is empty or null
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 16: VALID
+2026-12-29 09:53:37 WARN  com.example.etl.Validation - Record 3, NodeB 17: INVALID - Administrative state is empty or null
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Record 3, NodeB 18: VALID
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - ========== VALIDATION SUMMARY ==========
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Total source records: 58
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Total valid records: 52
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Total invalid records: 6
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - Reconciliation check: PASSED
+2026-12-29 09:53:37 INFO  com.example.etl.Validation - ========================================
+2026-12-29 09:53:37 INFO  com.example.Main - ========== VALIDATION RESULT ==========
+2026-12-29 09:53:37 INFO  com.example.Main - Total source records: 58
+2026-12-29 09:53:37 INFO  com.example.Main - Total valid records: 52
+2026-12-29 09:53:37 INFO  com.example.Main - Total invalid records: 6
+2026-12-29 09:53:37 INFO  com.example.Main - Reconciliation check: PASSED
+2026-12-29 09:53:37 INFO  com.example.etl.Load - ========== LOAD STARTED ==========
+2026-12-29 09:53:37 INFO  com.example.etl.Load - ========== LOAD VALID DATA ==========
+2026-12-29 09:53:37 INFO  com.example.etl.Load - Total valid data to load: 52
+2026-12-29 09:53:37 INFO  c.example.repository.NodeBRepository - Starting batch upsert: 52 NodeB data
+2026-12-29 09:53:37 ERROR c.example.repository.NodeBRepository - Batch upsert failed
+org.jooq.exception.DataAccessException: SQL [insert into rai_nodeb (nodeb_name, nodeb_id, subrack_no, subrack_name, slot_no, subsystem_no, iub_trans_bearer_type, ip_trans_apart_ind, iub_trans_delay, satellite_trans_ind, nodeb_protocol_version, resource_management_mode, nodeb_trace_switch, nodeb_host_type, peer_rnc_id, peer_nodeb_id, sharing_type_of_nodeb, cn_operator_index, dss_nodeb_flag, administrative_state) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) on duplicate key update nodeb_name = ?, subrack_no = ?, subrack_name = ?, slot_no = ?, subsystem_no = ?, iub_trans_bearer_type = ?, ip_trans_apart_ind = ?, iub_trans_delay = ?, satellite_trans_ind = ?, nodeb_protocol_version = ?, resource_management_mode = ?, nodeb_trace_switch = ?, nodeb_host_type = ?, peer_rnc_id = ?, peer_nodeb_id = ?, sharing_type_of_nodeb = ?, cn_operator_index = ?, dss_nodeb_flag = ?, administrative_state = ?, imported_at = current_timestamp()]; Unknown column 'imported_at' in 'field list'
+	at org.jooq_3.18.2.MYSQL.debug(Unknown Source)
+	at org.jooq.impl.Tools.translate(Tools.java:3465)
+	at org.jooq.impl.Tools.translate(Tools.java:3453)
+	at org.jooq.impl.DefaultExecuteContext.sqlException(DefaultExecuteContext.java:772)
+	at org.jooq.impl.AbstractQuery.execute(AbstractQuery.java:371)
+	at org.jooq.impl.AbstractDelegatingQuery.execute(AbstractDelegatingQuery.java:115)
+	at com.example.repository.NodeBRepository.lambda$upsertBatch$0(NodeBRepository.java:108)
+	at org.jooq.impl.DefaultDSLContext.lambda$transaction$5(DefaultDSLContext.java:593)
+	at org.jooq.impl.DefaultDSLContext.lambda$transactionResult0$3(DefaultDSLContext.java:531)
+	at org.jooq.impl.Tools$3$1.block(Tools.java:6055)
+	at java.base/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3465)
+	at java.base/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3436)
+	at org.jooq.impl.Tools$3.get(Tools.java:6052)
+	at org.jooq.impl.DefaultDSLContext.transactionResult0(DefaultDSLContext.java:579)
+	at org.jooq.impl.DefaultDSLContext.transactionResult(DefaultDSLContext.java:503)
+	at org.jooq.impl.DefaultDSLContext.transaction(DefaultDSLContext.java:592)
+	at com.example.repository.NodeBRepository.upsertBatch(NodeBRepository.java:32)
+	at com.example.etl.Load.loadValidData(Load.java:29)
+	at com.example.etl.Load.loadData(Load.java:90)
+	at com.example.Main.main(Main.java:74)
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'imported_at' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:359)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at org.jooq.tools.jdbc.DefaultPreparedStatement.execute(DefaultPreparedStatement.java:219)
+	at org.jooq.impl.AbstractQuery.execute(AbstractQuery.java:436)
+	at org.jooq.impl.AbstractDMLQuery.execute(AbstractDMLQuery.java:1024)
+	at org.jooq.impl.AbstractQuery.execute(AbstractQuery.java:357)
+	... 15 common frames omitted
+2026-12-29 09:53:37 ERROR com.example.etl.Load - LOAD PROCESS FAILED
+java.lang.RuntimeException: Failed to upsert NodeB data
+	at com.example.repository.NodeBRepository.upsertBatch(NodeBRepository.java:122)
+	at com.example.etl.Load.loadValidData(Load.java:29)
+	at com.example.etl.Load.loadData(Load.java:90)
+	at com.example.Main.main(Main.java:74)
+Caused by: org.jooq.exception.DataAccessException: SQL [insert into rai_nodeb (nodeb_name, nodeb_id, subrack_no, subrack_name, slot_no, subsystem_no, iub_trans_bearer_type, ip_trans_apart_ind, iub_trans_delay, satellite_trans_ind, nodeb_protocol_version, resource_management_mode, nodeb_trace_switch, nodeb_host_type, peer_rnc_id, peer_nodeb_id, sharing_type_of_nodeb, cn_operator_index, dss_nodeb_flag, administrative_state) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) on duplicate key update nodeb_name = ?, subrack_no = ?, subrack_name = ?, slot_no = ?, subsystem_no = ?, iub_trans_bearer_type = ?, ip_trans_apart_ind = ?, iub_trans_delay = ?, satellite_trans_ind = ?, nodeb_protocol_version = ?, resource_management_mode = ?, nodeb_trace_switch = ?, nodeb_host_type = ?, peer_rnc_id = ?, peer_nodeb_id = ?, sharing_type_of_nodeb = ?, cn_operator_index = ?, dss_nodeb_flag = ?, administrative_state = ?, imported_at = current_timestamp()]; Unknown column 'imported_at' in 'field list'
+	at org.jooq_3.18.2.MYSQL.debug(Unknown Source)
+	at org.jooq.impl.Tools.translate(Tools.java:3465)
+	at org.jooq.impl.Tools.translate(Tools.java:3453)
+	at org.jooq.impl.DefaultExecuteContext.sqlException(DefaultExecuteContext.java:772)
+	at org.jooq.impl.AbstractQuery.execute(AbstractQuery.java:371)
+	at org.jooq.impl.AbstractDelegatingQuery.execute(AbstractDelegatingQuery.java:115)
+	at com.example.repository.NodeBRepository.lambda$upsertBatch$0(NodeBRepository.java:108)
+	at org.jooq.impl.DefaultDSLContext.lambda$transaction$5(DefaultDSLContext.java:593)
+	at org.jooq.impl.DefaultDSLContext.lambda$transactionResult0$3(DefaultDSLContext.java:531)
+	at org.jooq.impl.Tools$3$1.block(Tools.java:6055)
+	at java.base/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3465)
+	at java.base/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3436)
+	at org.jooq.impl.Tools$3.get(Tools.java:6052)
+	at org.jooq.impl.DefaultDSLContext.transactionResult0(DefaultDSLContext.java:579)
+	at org.jooq.impl.DefaultDSLContext.transactionResult(DefaultDSLContext.java:503)
+	at org.jooq.impl.DefaultDSLContext.transaction(DefaultDSLContext.java:592)
+	at com.example.repository.NodeBRepository.upsertBatch(NodeBRepository.java:32)
+	... 3 common frames omitted
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'imported_at' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:359)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at org.jooq.tools.jdbc.DefaultPreparedStatement.execute(DefaultPreparedStatement.java:219)
+	at org.jooq.impl.AbstractQuery.execute(AbstractQuery.java:436)
+	at org.jooq.impl.AbstractDMLQuery.execute(AbstractDMLQuery.java:1024)
+	at org.jooq.impl.AbstractQuery.execute(AbstractQuery.java:357)
+	... 15 common frames omitted
+2026-12-29 09:53:37 ERROR com.example.Main - ETL Application Failed
+java.lang.RuntimeException: Failed to load ETL data
+	at com.example.etl.Load.loadData(Load.java:109)
+	at com.example.Main.main(Main.java:74)
+Caused by: java.lang.RuntimeException: Failed to upsert NodeB data
+	at com.example.repository.NodeBRepository.upsertBatch(NodeBRepository.java:122)
+	at com.example.etl.Load.loadValidData(Load.java:29)
+	at com.example.etl.Load.loadData(Load.java:90)
+	... 1 common frames omitted
+Caused by: org.jooq.exception.DataAccessException: SQL [insert into rai_nodeb (nodeb_name, nodeb_id, subrack_no, subrack_name, slot_no, subsystem_no, iub_trans_bearer_type, ip_trans_apart_ind, iub_trans_delay, satellite_trans_ind, nodeb_protocol_version, resource_management_mode, nodeb_trace_switch, nodeb_host_type, peer_rnc_id, peer_nodeb_id, sharing_type_of_nodeb, cn_operator_index, dss_nodeb_flag, administrative_state) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) on duplicate key update nodeb_name = ?, subrack_no = ?, subrack_name = ?, slot_no = ?, subsystem_no = ?, iub_trans_bearer_type = ?, ip_trans_apart_ind = ?, iub_trans_delay = ?, satellite_trans_ind = ?, nodeb_protocol_version = ?, resource_management_mode = ?, nodeb_trace_switch = ?, nodeb_host_type = ?, peer_rnc_id = ?, peer_nodeb_id = ?, sharing_type_of_nodeb = ?, cn_operator_index = ?, dss_nodeb_flag = ?, administrative_state = ?, imported_at = current_timestamp()]; Unknown column 'imported_at' in 'field list'
+	at org.jooq_3.18.2.MYSQL.debug(Unknown Source)
+	at org.jooq.impl.Tools.translate(Tools.java:3465)
+	at org.jooq.impl.Tools.translate(Tools.java:3453)
+	at org.jooq.impl.DefaultExecuteContext.sqlException(DefaultExecuteContext.java:772)
+	at org.jooq.impl.AbstractQuery.execute(AbstractQuery.java:371)
+	at org.jooq.impl.AbstractDelegatingQuery.execute(AbstractDelegatingQuery.java:115)
+	at com.example.repository.NodeBRepository.lambda$upsertBatch$0(NodeBRepository.java:108)
+	at org.jooq.impl.DefaultDSLContext.lambda$transaction$5(DefaultDSLContext.java:593)
+	at org.jooq.impl.DefaultDSLContext.lambda$transactionResult0$3(DefaultDSLContext.java:531)
+	at org.jooq.impl.Tools$3$1.block(Tools.java:6055)
+	at java.base/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3465)
+	at java.base/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3436)
+	at org.jooq.impl.Tools$3.get(Tools.java:6052)
+	at org.jooq.impl.DefaultDSLContext.transactionResult0(DefaultDSLContext.java:579)
+	at org.jooq.impl.DefaultDSLContext.transactionResult(DefaultDSLContext.java:503)
+	at org.jooq.impl.DefaultDSLContext.transaction(DefaultDSLContext.java:592)
+	at com.example.repository.NodeBRepository.upsertBatch(NodeBRepository.java:32)
+	... 3 common frames omitted
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'imported_at' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:359)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at org.jooq.tools.jdbc.DefaultPreparedStatement.execute(DefaultPreparedStatement.java:219)
+	at org.jooq.impl.AbstractQuery.execute(AbstractQuery.java:436)
+	at org.jooq.impl.AbstractDMLQuery.execute(AbstractDMLQuery.java:1024)
+	at org.jooq.impl.AbstractQuery.execute(AbstractQuery.java:357)
+	... 15 common frames omitted
+2026-12-29 09:53:37 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 09:53:37 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 09:53:37 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 10:18:23 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 10:18:23 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 10:18:29 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 10:18:29 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 10:18:29 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 10:18:29 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 10:18:29 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 10:18:29 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 10:18:29 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: If you're using Liquibase to migrate your schema, the jOOQ code generator can simulate a Liquibase migration to produce its generated code, rather than connecting to an actual database: https://www.jooq.org/doc/latest/manual/code-generation/codegen-liquibase/
+
+2026-12-29 10:18:30 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 10:18:30 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 10:18:30 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 10:18:30 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - ========== EXTRACTION SUMMARY ==========
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Total file lines: 1261
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Total records: 3
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Expected columns per record: 20
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - ========================================
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1 contains 20 NodeB data
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 1: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 2: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 3: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 4: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 5: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 6: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 7: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 8: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 9: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 10: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 11: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 12: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 13: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 14: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 15: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 16: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 17: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 18: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 19: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 1, NodeB 20: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2 contains 20 NodeB data
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 1: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 2: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 3: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 4: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 5: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 6: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 7: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 8: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 9: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 10: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 11: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 12: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 13: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 14: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 15: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 16: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 17: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 18: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 19: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 2, NodeB 20: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3 contains 18 NodeB data
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 1: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 2: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 3: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 4: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 5: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 6: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 7: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 8: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 9: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 10: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 11: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 12: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 13: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 14: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 15: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 16: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 17: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.etl.Extract - Record 3, NodeB 18: 20 of 20 attributes
+2026-12-29 10:18:30 INFO  com.example.Main - ========== EXTRACTION RESULT ==========
+2026-12-29 10:18:30 INFO  com.example.Main - Total file records: 3
+2026-12-29 10:18:30 INFO  com.example.Main - Total NodeB data: 58
+2026-12-29 10:18:30 INFO  com.example.Main - =======================================
+2026-12-29 10:18:30 INFO  com.example.etl.Transform - ========== TRANSFORM STARTED ==========
+2026-12-29 10:18:30 WARN  com.example.etl.Transform - Record 1, NodeB 4: NodeB ID 'AAAI' is not a valid number
+2026-12-29 10:18:30 INFO  com.example.etl.Transform - Record 1 transformed: 20 NodeB data
+2026-12-29 10:18:30 INFO  com.example.etl.Transform - Record 2 transformed: 20 NodeB data
+2026-12-29 10:18:30 INFO  com.example.etl.Transform - Record 3 transformed: 18 NodeB data
+2026-12-29 10:18:30 INFO  com.example.etl.Transform - ========== TRANSFORM SUMMARY ==========
+2026-12-29 10:18:30 INFO  com.example.etl.Transform - Total records: 3
+2026-12-29 10:18:30 INFO  com.example.etl.Transform - Total transformed NodeB: 58
+2026-12-29 10:18:30 INFO  com.example.etl.Transform - =======================================
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - ========== VALIDATION STARTED ==========
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - ========== DUPLICATE CHECK ==========
+2026-12-29 10:18:30 WARN  com.example.etl.Validation - NodeB ID 7097 has conflicting records: 2 records
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - ========== VALIDATION RESULT ==========
+2026-12-29 10:18:30 WARN  com.example.etl.Validation - Record 1, NodeB 1: INVALID - NodeB ID is null or empty
+2026-12-29 10:18:30 WARN  com.example.etl.Validation - Record 1, NodeB 2: INVALID - Conflicting data detected for NodeB ID: 7097
+2026-12-29 10:18:30 WARN  com.example.etl.Validation - Record 1, NodeB 3: INVALID - Conflicting data detected for NodeB ID: 7097
+2026-12-29 10:18:30 WARN  com.example.etl.Validation - Record 1, NodeB 4: INVALID - NodeB ID is not a valid number: AAAI
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 5: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 6: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 7: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 8: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 9: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 10: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 11: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 12: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 13: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 14: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 15: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 16: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 17: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 18: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 19: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 1, NodeB 20: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 1: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 2: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 3: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 4: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 5: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 6: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 7: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 8: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 9: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 10: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 11: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 12: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 13: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 14: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 15: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 16: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 17: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 18: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 19: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 2, NodeB 20: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 1: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 2: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 3: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 4: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 5: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 6: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 7: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 8: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 9: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 10: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 11: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 12: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 13: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 14: VALID
+2026-12-29 10:18:30 WARN  com.example.etl.Validation - Record 3, NodeB 15: INVALID - NodeB Name is empty or null
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 16: VALID
+2026-12-29 10:18:30 WARN  com.example.etl.Validation - Record 3, NodeB 17: INVALID - Administrative state is empty or null
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Record 3, NodeB 18: VALID
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - ========== VALIDATION SUMMARY ==========
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Total source records: 58
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Total valid records: 52
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Total invalid records: 6
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - Reconciliation check: PASSED
+2026-12-29 10:18:30 INFO  com.example.etl.Validation - ========================================
+2026-12-29 10:18:30 INFO  com.example.Main - ========== VALIDATION RESULT ==========
+2026-12-29 10:18:30 INFO  com.example.Main - Total source records: 58
+2026-12-29 10:18:30 INFO  com.example.Main - Total valid records: 52
+2026-12-29 10:18:30 INFO  com.example.Main - Total invalid records: 6
+2026-12-29 10:18:30 INFO  com.example.Main - Reconciliation check: PASSED
+2026-12-29 10:18:30 INFO  com.example.etl.Load - ========== LOAD STARTED ==========
+2026-12-29 10:18:30 INFO  com.example.etl.Load - Total source records: 58
+2026-12-29 10:18:30 INFO  com.example.etl.Load - Database transaction started
+2026-12-29 10:18:30 INFO  c.example.repository.NodeBRepository - Starting NodeB batch processing: 52 records
+2026-12-29 10:18:32 INFO  c.example.repository.NodeBRepository - NodeB batch processing completed: inserted=52, updated=0, skipped=0
+2026-12-29 10:18:32 INFO  c.e.r.InvalidNodeBRepository - Starting invalid data insertion: 6 records
+2026-12-29 10:18:32 INFO  c.e.r.InvalidNodeBRepository - Invalid data insertion completed: 6 records saved
+2026-12-29 10:18:32 INFO  com.example.etl.Load - All loading operations completed
+2026-12-29 10:18:32 INFO  com.example.etl.Load - Database transaction committed
+2026-12-29 10:18:32 INFO  c.example.repository.NodeBRepository - Total data currently in database: 52
+2026-12-29 10:18:32 INFO  com.example.etl.Load - ========== ETL EXECUTION SUMMARY ==========
+2026-12-29 10:18:32 INFO  com.example.etl.Load - Total source records       : 58
+2026-12-29 10:18:32 INFO  com.example.etl.Load - Total inserted records    : 52
+2026-12-29 10:18:32 INFO  com.example.etl.Load - Total updated records     : 0
+2026-12-29 10:18:32 INFO  com.example.etl.Load - Total skipped records     : 0
+2026-12-29 10:18:32 INFO  com.example.etl.Load - Total rejected records    : 6
+2026-12-29 10:18:32 INFO  com.example.etl.Load - -------------------------------------------
+2026-12-29 10:18:32 INFO  com.example.etl.Load - Total records handled     : 58
+2026-12-29 10:18:32 INFO  com.example.etl.Load - Total records in database : 52
+2026-12-29 10:18:32 INFO  com.example.etl.Load - ===========================================
+2026-12-29 10:18:32 INFO  com.example.etl.Load - ========== LOAD FINISHED ==========
+2026-12-29 10:18:32 INFO  com.example.Main - ========== ETL APPLICATION FINISHED ==========
+2026-12-29 10:18:32 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 10:18:32 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 10:18:32 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 10:19:48 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 10:19:48 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 10:19:54 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 10:19:54 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 10:19:54 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 10:19:54 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 10:19:54 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 10:19:54 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 10:19:54 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: Thinking of building a query with jOOQ and executing it elsewhere? Think again: https://blog.jooq.org/why-you-should-execute-jooq-queries-with-jooq/
+
+2026-12-29 10:19:55 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 10:19:55 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 10:19:55 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 10:19:55 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 10:19:55 INFO  com.example.etl.Extract - ========== EXTRACTION SUMMARY ==========
+2026-12-29 10:19:55 INFO  com.example.etl.Extract - Total file lines: 408
+2026-12-29 10:19:55 INFO  com.example.etl.Extract - Total records: 0
+2026-12-29 10:19:55 INFO  com.example.etl.Extract - Expected columns per record: 20
+2026-12-29 10:19:55 INFO  com.example.etl.Extract - ========================================
+2026-12-29 10:19:55 INFO  com.example.Main - ========== EXTRACTION RESULT ==========
+2026-12-29 10:19:55 INFO  com.example.Main - Total file records: 0
+2026-12-29 10:19:55 INFO  com.example.Main - Total NodeB data: 0
+2026-12-29 10:19:55 INFO  com.example.Main - =======================================
+2026-12-29 10:19:55 INFO  com.example.etl.Transform - ========== TRANSFORM STARTED ==========
+2026-12-29 10:19:55 INFO  com.example.etl.Transform - ========== TRANSFORM SUMMARY ==========
+2026-12-29 10:19:55 INFO  com.example.etl.Transform - Total records: 0
+2026-12-29 10:19:55 INFO  com.example.etl.Transform - Total transformed NodeB: 0
+2026-12-29 10:19:55 INFO  com.example.etl.Transform - =======================================
+2026-12-29 10:19:55 INFO  com.example.etl.Validation - ========== VALIDATION STARTED ==========
+2026-12-29 10:19:55 INFO  com.example.etl.Validation - ========== DUPLICATE CHECK ==========
+2026-12-29 10:19:55 INFO  com.example.etl.Validation - ========== VALIDATION RESULT ==========
+2026-12-29 10:19:55 INFO  com.example.etl.Validation - ========== VALIDATION SUMMARY ==========
+2026-12-29 10:19:55 INFO  com.example.etl.Validation - Total source records: 0
+2026-12-29 10:19:55 INFO  com.example.etl.Validation - Total valid records: 0
+2026-12-29 10:19:55 INFO  com.example.etl.Validation - Total invalid records: 0
+2026-12-29 10:19:55 INFO  com.example.etl.Validation - Reconciliation check: PASSED
+2026-12-29 10:19:55 INFO  com.example.etl.Validation - ========================================
+2026-12-29 10:19:55 INFO  com.example.Main - ========== VALIDATION RESULT ==========
+2026-12-29 10:19:55 INFO  com.example.Main - Total source records: 0
+2026-12-29 10:19:55 INFO  com.example.Main - Total valid records: 0
+2026-12-29 10:19:55 INFO  com.example.Main - Total invalid records: 0
+2026-12-29 10:19:55 INFO  com.example.Main - Reconciliation check: PASSED
+2026-12-29 10:19:55 INFO  com.example.etl.Load - ========== LOAD STARTED ==========
+2026-12-29 10:19:55 INFO  com.example.etl.Load - Total source records: 0
+2026-12-29 10:19:55 INFO  com.example.etl.Load - Database transaction started
+2026-12-29 10:19:55 WARN  c.example.repository.NodeBRepository - No valid NodeB data to process
+2026-12-29 10:19:55 WARN  c.e.r.InvalidNodeBRepository - No invalid NodeB data to save
+2026-12-29 10:19:55 INFO  com.example.etl.Load - All loading operations completed
+2026-12-29 10:19:55 INFO  com.example.etl.Load - Database transaction committed
+2026-12-29 10:19:55 INFO  c.example.repository.NodeBRepository - Total data currently in database: 0
+2026-12-29 10:19:55 INFO  com.example.etl.Load - ========== ETL EXECUTION SUMMARY ==========
+2026-12-29 10:19:55 INFO  com.example.etl.Load - Total source records       : 0
+2026-12-29 10:19:55 INFO  com.example.etl.Load - Total inserted records    : 0
+2026-12-29 10:19:55 INFO  com.example.etl.Load - Total updated records     : 0
+2026-12-29 10:19:55 INFO  com.example.etl.Load - Total skipped records     : 0
+2026-12-29 10:19:55 INFO  com.example.etl.Load - Total rejected records    : 0
+2026-12-29 10:19:55 INFO  com.example.etl.Load - -------------------------------------------
+2026-12-29 10:19:55 INFO  com.example.etl.Load - Total records handled     : 0
+2026-12-29 10:19:55 INFO  com.example.etl.Load - Total records in database : 0
+2026-12-29 10:19:55 INFO  com.example.etl.Load - ===========================================
+2026-12-29 10:19:55 INFO  com.example.etl.Load - ========== LOAD FINISHED ==========
+2026-12-29 10:19:55 INFO  com.example.Main - ========== ETL APPLICATION FINISHED ==========
+2026-12-29 10:19:55 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 10:19:55 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 10:19:55 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 10:27:41 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 10:27:41 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 10:27:47 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 10:27:47 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 10:27:47 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 10:27:47 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 10:27:47 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 10:27:47 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 10:27:47 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: You can use Table<R> references as SelectField<R> to project nested TableRecords in any query: https://blog.jooq.org/projecting-type-safe-nested-tablerecords-with-jooq-3-17/
+
+2026-12-29 10:27:47 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 10:27:47 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 10:27:47 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 10:27:47 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 10:27:47 INFO  com.example.etl.Extract - ========== EXTRACTION SUMMARY ==========
+2026-12-29 10:27:47 INFO  com.example.etl.Extract - Total file lines: 408
+2026-12-29 10:27:47 INFO  com.example.etl.Extract - Total records: 0
+2026-12-29 10:27:47 INFO  com.example.etl.Extract - Expected columns per record: 20
+2026-12-29 10:27:47 INFO  com.example.etl.Extract - ========================================
+2026-12-29 10:27:47 INFO  com.example.Main - ========== EXTRACTION RESULT ==========
+2026-12-29 10:27:47 INFO  com.example.Main - Total file records: 0
+2026-12-29 10:27:47 INFO  com.example.Main - Total NodeB data: 0
+2026-12-29 10:27:47 INFO  com.example.Main - =======================================
+2026-12-29 10:27:48 INFO  com.example.etl.Transform - ========== TRANSFORM STARTED ==========
+2026-12-29 10:27:48 INFO  com.example.etl.Transform - ========== TRANSFORM SUMMARY ==========
+2026-12-29 10:27:48 INFO  com.example.etl.Transform - Total records: 0
+2026-12-29 10:27:48 INFO  com.example.etl.Transform - Total transformed NodeB: 0
+2026-12-29 10:27:48 INFO  com.example.etl.Transform - =======================================
+2026-12-29 10:27:48 INFO  com.example.etl.Validation - ========== VALIDATION STARTED ==========
+2026-12-29 10:27:48 INFO  com.example.etl.Validation - ========== DUPLICATE CHECK ==========
+2026-12-29 10:27:48 INFO  com.example.etl.Validation - ========== VALIDATION RESULT ==========
+2026-12-29 10:27:48 INFO  com.example.etl.Validation - ========== VALIDATION SUMMARY ==========
+2026-12-29 10:27:48 INFO  com.example.etl.Validation - Total source records: 0
+2026-12-29 10:27:48 INFO  com.example.etl.Validation - Total valid records: 0
+2026-12-29 10:27:48 INFO  com.example.etl.Validation - Total invalid records: 0
+2026-12-29 10:27:48 INFO  com.example.etl.Validation - Reconciliation check: PASSED
+2026-12-29 10:27:48 INFO  com.example.etl.Validation - ========================================
+2026-12-29 10:27:48 INFO  com.example.Main - ========== VALIDATION RESULT ==========
+2026-12-29 10:27:48 INFO  com.example.Main - Total source records: 0
+2026-12-29 10:27:48 INFO  com.example.Main - Total valid records: 0
+2026-12-29 10:27:48 INFO  com.example.Main - Total invalid records: 0
+2026-12-29 10:27:48 INFO  com.example.Main - Reconciliation check: PASSED
+2026-12-29 10:27:48 INFO  com.example.etl.Load - ========== LOAD STARTED ==========
+2026-12-29 10:27:48 INFO  com.example.etl.Load - Total source records: 0
+2026-12-29 10:27:48 INFO  com.example.etl.Load - Database transaction started
+2026-12-29 10:27:48 WARN  c.example.repository.NodeBRepository - No valid NodeB data to process
+2026-12-29 10:27:48 WARN  c.e.r.InvalidNodeBRepository - No invalid NodeB data to save
+2026-12-29 10:27:48 INFO  com.example.etl.Load - All loading operations completed
+2026-12-29 10:27:48 INFO  com.example.etl.Load - Database transaction committed
+2026-12-29 10:27:48 INFO  c.example.repository.NodeBRepository - Total data currently in database: 0
+2026-12-29 10:27:48 INFO  com.example.etl.Load - ========== ETL EXECUTION SUMMARY ==========
+2026-12-29 10:27:48 INFO  com.example.etl.Load - Total source records       : 0
+2026-12-29 10:27:48 INFO  com.example.etl.Load - Total inserted records    : 0
+2026-12-29 10:27:48 INFO  com.example.etl.Load - Total updated records     : 0
+2026-12-29 10:27:48 INFO  com.example.etl.Load - Total skipped records     : 0
+2026-12-29 10:27:48 INFO  com.example.etl.Load - Total rejected records    : 0
+2026-12-29 10:27:48 INFO  com.example.etl.Load - -------------------------------------------
+2026-12-29 10:27:48 INFO  com.example.etl.Load - Total records handled     : 0
+2026-12-29 10:27:48 INFO  com.example.etl.Load - Total records in database : 0
+2026-12-29 10:27:48 INFO  com.example.etl.Load - ===========================================
+2026-12-29 10:27:48 INFO  com.example.etl.Load - ========== LOAD FINISHED ==========
+2026-12-29 10:27:48 INFO  com.example.Main - ========== ETL APPLICATION FINISHED ==========
+2026-12-29 10:27:48 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 10:27:48 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 10:27:48 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 10:30:40 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 10:30:40 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 10:30:46 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 10:30:46 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 10:30:46 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 10:30:46 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 10:30:46 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 10:30:46 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 10:30:46 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: There's no easier way to nest collections directly in SQL than using MULTISET, e.g. to collect your to-many relationships: https://www.jooq.org/doc/latest/manual/sql-building/column-expressions/multiset-value-constructor/
+
+2026-12-29 10:30:46 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 10:30:46 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 10:30:47 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 10:30:47 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 10:30:47 INFO  com.example.etl.Extract - ========== EXTRACTION SUMMARY ==========
+2026-12-29 10:30:47 INFO  com.example.etl.Extract - Total file lines: 408
+2026-12-29 10:30:47 INFO  com.example.etl.Extract - Total records: 0
+2026-12-29 10:30:47 INFO  com.example.etl.Extract - Expected columns per record: 20
+2026-12-29 10:30:47 INFO  com.example.etl.Extract - ========================================
+2026-12-29 10:30:47 INFO  com.example.Main - ========== EXTRACTION RESULT ==========
+2026-12-29 10:30:47 INFO  com.example.Main - Total file records: 0
+2026-12-29 10:30:47 INFO  com.example.Main - Total NodeB data: 0
+2026-12-29 10:30:47 INFO  com.example.Main - =======================================
+2026-12-29 10:30:47 INFO  com.example.etl.Transform - ========== TRANSFORM STARTED ==========
+2026-12-29 10:30:47 INFO  com.example.etl.Transform - ========== TRANSFORM SUMMARY ==========
+2026-12-29 10:30:47 INFO  com.example.etl.Transform - Total records: 0
+2026-12-29 10:30:47 INFO  com.example.etl.Transform - Total transformed NodeB: 0
+2026-12-29 10:30:47 INFO  com.example.etl.Transform - =======================================
+2026-12-29 10:30:47 INFO  com.example.etl.Validation - ========== VALIDATION STARTED ==========
+2026-12-29 10:30:47 INFO  com.example.etl.Validation - ========== DUPLICATE CHECK ==========
+2026-12-29 10:30:47 INFO  com.example.etl.Validation - ========== VALIDATION RESULT ==========
+2026-12-29 10:30:47 INFO  com.example.etl.Validation - ========== VALIDATION SUMMARY ==========
+2026-12-29 10:30:47 INFO  com.example.etl.Validation - Total source records: 0
+2026-12-29 10:30:47 INFO  com.example.etl.Validation - Total valid records: 0
+2026-12-29 10:30:47 INFO  com.example.etl.Validation - Total invalid records: 0
+2026-12-29 10:30:47 INFO  com.example.etl.Validation - Reconciliation check: PASSED
+2026-12-29 10:30:47 INFO  com.example.etl.Validation - ========================================
+2026-12-29 10:30:47 INFO  com.example.Main - ========== VALIDATION RESULT ==========
+2026-12-29 10:30:47 INFO  com.example.Main - Total source records: 0
+2026-12-29 10:30:47 INFO  com.example.Main - Total valid records: 0
+2026-12-29 10:30:47 INFO  com.example.Main - Total invalid records: 0
+2026-12-29 10:30:47 INFO  com.example.Main - Reconciliation check: PASSED
+2026-12-29 10:30:47 INFO  com.example.etl.Load - ========== LOAD STARTED ==========
+2026-12-29 10:30:47 INFO  com.example.etl.Load - Total source records: 0
+2026-12-29 10:30:47 INFO  com.example.etl.Load - Database transaction started
+2026-12-29 10:30:47 WARN  c.example.repository.NodeBRepository - No valid NodeB data to process
+2026-12-29 10:30:47 WARN  c.e.r.InvalidNodeBRepository - No invalid NodeB data to save
+2026-12-29 10:30:47 INFO  com.example.etl.Load - All loading operations completed
+2026-12-29 10:30:47 INFO  com.example.etl.Load - Database transaction committed
+2026-12-29 10:30:47 INFO  c.example.repository.NodeBRepository - Total data currently in database: 0
+2026-12-29 10:30:47 INFO  com.example.etl.Load - ========== ETL EXECUTION SUMMARY ==========
+2026-12-29 10:30:47 INFO  com.example.etl.Load - Total source records       : 0
+2026-12-29 10:30:47 INFO  com.example.etl.Load - Total inserted records    : 0
+2026-12-29 10:30:47 INFO  com.example.etl.Load - Total updated records     : 0
+2026-12-29 10:30:47 INFO  com.example.etl.Load - Total skipped records     : 0
+2026-12-29 10:30:47 INFO  com.example.etl.Load - Total rejected records    : 0
+2026-12-29 10:30:47 INFO  com.example.etl.Load - -------------------------------------------
+2026-12-29 10:30:47 INFO  com.example.etl.Load - Total records handled     : 0
+2026-12-29 10:30:47 INFO  com.example.etl.Load - Total records in database : 0
+2026-12-29 10:30:47 INFO  com.example.etl.Load - ===========================================
+2026-12-29 10:30:47 INFO  com.example.etl.Load - ========== LOAD FINISHED ==========
+2026-12-29 10:30:47 INFO  com.example.Main - ========== ETL APPLICATION FINISHED ==========
+2026-12-29 10:30:47 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 10:30:47 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 10:30:47 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 10:36:22 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 10:36:22 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 10:36:27 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 10:36:27 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 10:36:27 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 10:36:28 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 10:36:28 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 10:36:28 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 10:36:28 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: By default, all user values generate implicit bind values in jOOQ. But you can use DSL.val() explicitly, or create inline values (constants, literals) using DSL.inline(), too: https://www.jooq.org/doc/latest/manual/sql-building/bind-values/
+
+2026-12-29 10:36:28 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 10:36:28 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 10:36:28 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 10:36:28 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - ========== EXTRACTION SUMMARY ==========
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Total file lines: 408
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Total records: 1
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Expected columns per NodeB: 20
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - ========================================
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1 contains 20 NodeB data
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 1: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 2: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 3: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 4: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 5: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 6: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 7: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 8: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 9: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 10: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 11: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 12: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 13: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 14: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 15: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 16: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 17: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 18: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 19: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.etl.Extract - Record 1, NodeB 20: 20 of 20 attributes
+2026-12-29 10:36:28 INFO  com.example.Main - ========== EXTRACTION RESULT ==========
+2026-12-29 10:36:28 INFO  com.example.Main - Total file records: 1
+2026-12-29 10:36:28 INFO  com.example.Main - Total NodeB data: 20
+2026-12-29 10:36:28 INFO  com.example.Main - =======================================
+2026-12-29 10:36:28 INFO  com.example.etl.Transform - ========== TRANSFORM STARTED ==========
+2026-12-29 10:36:28 INFO  com.example.etl.Transform - Record 1 transformed: 20 NodeB data
+2026-12-29 10:36:28 INFO  com.example.etl.Transform - ========== TRANSFORM SUMMARY ==========
+2026-12-29 10:36:28 INFO  com.example.etl.Transform - Total records: 1
+2026-12-29 10:36:28 INFO  com.example.etl.Transform - Total transformed NodeB: 20
+2026-12-29 10:36:28 INFO  com.example.etl.Transform - =======================================
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - ========== VALIDATION STARTED ==========
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - ========== DUPLICATE CHECK ==========
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - ========== VALIDATION RESULT ==========
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 1: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 2: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 3: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 4: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 5: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 6: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 7: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 8: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 9: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 10: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 11: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 12: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 13: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 14: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 15: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 16: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 17: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 18: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 19: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Record 1, NodeB 20: VALID
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - ========== VALIDATION SUMMARY ==========
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Total source records: 20
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Total valid records: 20
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Total invalid records: 0
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - Reconciliation check: PASSED
+2026-12-29 10:36:28 INFO  com.example.etl.Validation - ========================================
+2026-12-29 10:36:28 INFO  com.example.Main - ========== VALIDATION RESULT ==========
+2026-12-29 10:36:28 INFO  com.example.Main - Total source records: 20
+2026-12-29 10:36:28 INFO  com.example.Main - Total valid records: 20
+2026-12-29 10:36:28 INFO  com.example.Main - Total invalid records: 0
+2026-12-29 10:36:28 INFO  com.example.Main - Reconciliation check: PASSED
+2026-12-29 10:36:28 INFO  com.example.etl.Load - ========== LOAD STARTED ==========
+2026-12-29 10:36:28 INFO  com.example.etl.Load - Total source records: 20
+2026-12-29 10:36:28 INFO  com.example.etl.Load - Database transaction started
+2026-12-29 10:36:28 INFO  c.example.repository.NodeBRepository - Starting NodeB batch processing: 20 records
+2026-12-29 10:36:29 INFO  c.example.repository.NodeBRepository - NodeB batch processing completed: inserted=20, updated=0, skipped=0
+2026-12-29 10:36:29 WARN  c.e.r.InvalidNodeBRepository - No invalid NodeB data to save
+2026-12-29 10:36:29 INFO  com.example.etl.Load - All loading operations completed
+2026-12-29 10:36:29 INFO  com.example.etl.Load - Database transaction committed
+2026-12-29 10:36:29 INFO  c.example.repository.NodeBRepository - Total data currently in database: 20
+2026-12-29 10:36:29 INFO  com.example.etl.Load - ========== ETL EXECUTION SUMMARY ==========
+2026-12-29 10:36:29 INFO  com.example.etl.Load - Total source records       : 20
+2026-12-29 10:36:29 INFO  com.example.etl.Load - Total inserted records    : 20
+2026-12-29 10:36:29 INFO  com.example.etl.Load - Total updated records     : 0
+2026-12-29 10:36:29 INFO  com.example.etl.Load - Total skipped records     : 0
+2026-12-29 10:36:29 INFO  com.example.etl.Load - Total rejected records    : 0
+2026-12-29 10:36:29 INFO  com.example.etl.Load - -------------------------------------------
+2026-12-29 10:36:29 INFO  com.example.etl.Load - Total records handled     : 20
+2026-12-29 10:36:29 INFO  com.example.etl.Load - Total records in database : 20
+2026-12-29 10:36:29 INFO  com.example.etl.Load - ===========================================
+2026-12-29 10:36:29 INFO  com.example.etl.Load - ========== LOAD FINISHED ==========
+2026-12-29 10:36:29 INFO  com.example.Main - ========== ETL APPLICATION FINISHED ==========
+2026-12-29 10:36:29 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 10:36:29 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 10:36:29 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 10:38:38 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 10:38:38 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 10:38:44 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 10:38:44 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 10:38:44 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 10:38:44 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 10:38:44 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 10:38:44 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 10:38:44 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: For dynamic SQL, DSL.noCondition() helps create optional conditions, just like DSL.noField() helps create optional fields in the fluent API.
+
+2026-12-29 10:38:45 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 10:38:45 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 10:38:45 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 10:38:45 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - ========== EXTRACTION SUMMARY ==========
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Total file lines: 408
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Total records: 1
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Expected columns per NodeB: 20
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - ========================================
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1 contains 20 NodeB data
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 1: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 2: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 3: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 4: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 5: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 6: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 7: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 8: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 9: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 10: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 11: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 12: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 13: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 14: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 15: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 16: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 17: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 18: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 19: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.etl.Extract - Record 1, NodeB 20: 20 of 20 attributes
+2026-12-29 10:38:45 INFO  com.example.Main - ========== EXTRACTION RESULT ==========
+2026-12-29 10:38:45 INFO  com.example.Main - Total file records: 1
+2026-12-29 10:38:45 INFO  com.example.Main - Total NodeB data: 20
+2026-12-29 10:38:45 INFO  com.example.Main - =======================================
+2026-12-29 10:38:45 INFO  com.example.etl.Transform - ========== TRANSFORM STARTED ==========
+2026-12-29 10:38:45 INFO  com.example.etl.Transform - Record 1 transformed: 20 NodeB data
+2026-12-29 10:38:45 INFO  com.example.etl.Transform - ========== TRANSFORM SUMMARY ==========
+2026-12-29 10:38:45 INFO  com.example.etl.Transform - Total records: 1
+2026-12-29 10:38:45 INFO  com.example.etl.Transform - Total transformed NodeB: 20
+2026-12-29 10:38:45 INFO  com.example.etl.Transform - =======================================
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - ========== VALIDATION STARTED ==========
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - ========== DUPLICATE CHECK ==========
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - ========== VALIDATION RESULT ==========
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 1: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 2: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 3: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 4: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 5: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 6: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 7: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 8: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 9: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 10: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 11: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 12: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 13: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 14: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 15: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 16: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 17: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 18: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 19: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Record 1, NodeB 20: VALID
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - ========== VALIDATION SUMMARY ==========
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Total source records: 20
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Total valid records: 20
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Total invalid records: 0
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - Reconciliation check: PASSED
+2026-12-29 10:38:45 INFO  com.example.etl.Validation - ========================================
+2026-12-29 10:38:45 INFO  com.example.Main - ========== VALIDATION RESULT ==========
+2026-12-29 10:38:45 INFO  com.example.Main - Total source records: 20
+2026-12-29 10:38:45 INFO  com.example.Main - Total valid records: 20
+2026-12-29 10:38:45 INFO  com.example.Main - Total invalid records: 0
+2026-12-29 10:38:45 INFO  com.example.Main - Reconciliation check: PASSED
+2026-12-29 10:38:45 INFO  com.example.etl.Load - ========== LOAD STARTED ==========
+2026-12-29 10:38:45 INFO  com.example.etl.Load - Total source records: 20
+2026-12-29 10:38:45 INFO  com.example.etl.Load - Database transaction started
+2026-12-29 10:38:45 INFO  c.example.repository.NodeBRepository - Starting NodeB batch processing: 20 records
+2026-12-29 10:38:46 INFO  c.example.repository.NodeBRepository - NodeB batch processing completed: inserted=0, updated=0, skipped=20
+2026-12-29 10:38:46 WARN  c.e.r.InvalidNodeBRepository - No invalid NodeB data to save
+2026-12-29 10:38:46 INFO  com.example.etl.Load - All loading operations completed
+2026-12-29 10:38:46 INFO  com.example.etl.Load - Database transaction committed
+2026-12-29 10:38:46 INFO  c.example.repository.NodeBRepository - Total data currently in database: 20
+2026-12-29 10:38:46 INFO  com.example.etl.Load - ========== ETL EXECUTION SUMMARY ==========
+2026-12-29 10:38:46 INFO  com.example.etl.Load - Total source records       : 20
+2026-12-29 10:38:46 INFO  com.example.etl.Load - Total inserted records    : 0
+2026-12-29 10:38:46 INFO  com.example.etl.Load - Total updated records     : 0
+2026-12-29 10:38:46 INFO  com.example.etl.Load - Total skipped records     : 20
+2026-12-29 10:38:46 INFO  com.example.etl.Load - Total rejected records    : 0
+2026-12-29 10:38:46 INFO  com.example.etl.Load - -------------------------------------------
+2026-12-29 10:38:46 INFO  com.example.etl.Load - Total records handled     : 20
+2026-12-29 10:38:46 INFO  com.example.etl.Load - Total records in database : 20
+2026-12-29 10:38:46 INFO  com.example.etl.Load - ===========================================
+2026-12-29 10:38:46 INFO  com.example.etl.Load - ========== LOAD FINISHED ==========
+2026-12-29 10:38:46 INFO  com.example.Main - ========== ETL APPLICATION FINISHED ==========
+2026-12-29 10:38:46 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 10:38:46 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 10:38:46 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 10:40:58 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 10:40:58 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 10:41:04 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 10:41:04 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 10:41:04 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 10:41:05 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 10:41:05 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 10:41:05 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 10:41:05 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: Using jOOQ's parsers, and can't parse some vendor specific syntax? The ParseListener SPI will help you: https://www.jooq.org/doc/latest/manual/sql-building/sql-parser/sql-parser-listener/
+
+2026-12-29 10:41:05 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 10:41:05 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 10:41:05 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 10:41:05 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - ========== EXTRACTION SUMMARY ==========
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Total file lines: 508
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Total records: 1
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Expected columns per NodeB: 20
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - ========================================
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1 contains 25 NodeB data
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 1: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 2: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 3: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 4: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 5: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 6: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 7: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 8: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 9: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 10: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 11: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 12: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 13: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 14: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 15: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 16: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 17: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 18: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 19: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 20: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 21: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 22: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 23: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 24: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.etl.Extract - Record 1, NodeB 25: 20 of 20 attributes
+2026-12-29 10:41:05 INFO  com.example.Main - ========== EXTRACTION RESULT ==========
+2026-12-29 10:41:05 INFO  com.example.Main - Total file records: 1
+2026-12-29 10:41:05 INFO  com.example.Main - Total NodeB data: 25
+2026-12-29 10:41:05 INFO  com.example.Main - =======================================
+2026-12-29 10:41:05 INFO  com.example.etl.Transform - ========== TRANSFORM STARTED ==========
+2026-12-29 10:41:05 INFO  com.example.etl.Transform - Record 1 transformed: 25 NodeB data
+2026-12-29 10:41:05 INFO  com.example.etl.Transform - ========== TRANSFORM SUMMARY ==========
+2026-12-29 10:41:05 INFO  com.example.etl.Transform - Total records: 1
+2026-12-29 10:41:05 INFO  com.example.etl.Transform - Total transformed NodeB: 25
+2026-12-29 10:41:05 INFO  com.example.etl.Transform - =======================================
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - ========== VALIDATION STARTED ==========
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - ========== DUPLICATE CHECK ==========
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - ========== VALIDATION RESULT ==========
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 1: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 2: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 3: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 4: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 5: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 6: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 7: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 8: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 9: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 10: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 11: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 12: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 13: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 14: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 15: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 16: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 17: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 18: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 19: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 20: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 21: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 22: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 23: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 24: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Record 1, NodeB 25: VALID
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - ========== VALIDATION SUMMARY ==========
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Total source records: 25
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Total valid records: 25
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Total invalid records: 0
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - Reconciliation check: PASSED
+2026-12-29 10:41:05 INFO  com.example.etl.Validation - ========================================
+2026-12-29 10:41:05 INFO  com.example.Main - ========== VALIDATION RESULT ==========
+2026-12-29 10:41:05 INFO  com.example.Main - Total source records: 25
+2026-12-29 10:41:05 INFO  com.example.Main - Total valid records: 25
+2026-12-29 10:41:05 INFO  com.example.Main - Total invalid records: 0
+2026-12-29 10:41:05 INFO  com.example.Main - Reconciliation check: PASSED
+2026-12-29 10:41:05 INFO  com.example.etl.Load - ========== LOAD STARTED ==========
+2026-12-29 10:41:05 INFO  com.example.etl.Load - Total source records: 25
+2026-12-29 10:41:05 INFO  com.example.etl.Load - Database transaction started
+2026-12-29 10:41:05 INFO  c.example.repository.NodeBRepository - Starting NodeB batch processing: 25 records
+2026-12-29 10:41:06 INFO  c.example.repository.NodeBRepository - NodeB batch processing completed: inserted=5, updated=4, skipped=16
+2026-12-29 10:41:06 WARN  c.e.r.InvalidNodeBRepository - No invalid NodeB data to save
+2026-12-29 10:41:06 INFO  com.example.etl.Load - All loading operations completed
+2026-12-29 10:41:06 INFO  com.example.etl.Load - Database transaction committed
+2026-12-29 10:41:06 INFO  c.example.repository.NodeBRepository - Total data currently in database: 25
+2026-12-29 10:41:06 INFO  com.example.etl.Load - ========== ETL EXECUTION SUMMARY ==========
+2026-12-29 10:41:06 INFO  com.example.etl.Load - Total source records       : 25
+2026-12-29 10:41:06 INFO  com.example.etl.Load - Total inserted records    : 5
+2026-12-29 10:41:06 INFO  com.example.etl.Load - Total updated records     : 4
+2026-12-29 10:41:06 INFO  com.example.etl.Load - Total skipped records     : 16
+2026-12-29 10:41:06 INFO  com.example.etl.Load - Total rejected records    : 0
+2026-12-29 10:41:06 INFO  com.example.etl.Load - -------------------------------------------
+2026-12-29 10:41:06 INFO  com.example.etl.Load - Total records handled     : 25
+2026-12-29 10:41:06 INFO  com.example.etl.Load - Total records in database : 25
+2026-12-29 10:41:06 INFO  com.example.etl.Load - ===========================================
+2026-12-29 10:41:06 INFO  com.example.etl.Load - ========== LOAD FINISHED ==========
+2026-12-29 10:41:06 INFO  com.example.Main - ========== ETL APPLICATION FINISHED ==========
+2026-12-29 10:41:06 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 10:41:06 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 10:41:06 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 10:42:57 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 10:42:57 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 10:43:02 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 10:43:02 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 10:43:02 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 10:43:03 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 10:43:03 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 10:43:03 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 10:43:03 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: Need to frequently calculate the same expressions based on other columns from the same table? Many dialects support computed columns: https://www.jooq.org/doc/latest/manual/sql-building/column-expressions/computed-columns/
+
+2026-12-29 10:43:03 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 10:43:03 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 10:43:03 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 10:43:03 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - ========== EXTRACTION SUMMARY ==========
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Total file lines: 508
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Total records: 1
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Expected columns per NodeB: 20
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - ========================================
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1 contains 25 NodeB data
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 1: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 2: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 3: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 4: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 5: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 6: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 7: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 8: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 9: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 10: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 11: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 12: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 13: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 14: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 15: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 16: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 17: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 18: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 19: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 20: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 21: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 22: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 23: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 24: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.etl.Extract - Record 1, NodeB 25: 20 of 20 attributes
+2026-12-29 10:43:03 INFO  com.example.Main - ========== EXTRACTION RESULT ==========
+2026-12-29 10:43:03 INFO  com.example.Main - Total file records: 1
+2026-12-29 10:43:03 INFO  com.example.Main - Total NodeB data: 25
+2026-12-29 10:43:03 INFO  com.example.Main - =======================================
+2026-12-29 10:43:03 INFO  com.example.etl.Transform - ========== TRANSFORM STARTED ==========
+2026-12-29 10:43:03 INFO  com.example.etl.Transform - Record 1 transformed: 25 NodeB data
+2026-12-29 10:43:03 INFO  com.example.etl.Transform - ========== TRANSFORM SUMMARY ==========
+2026-12-29 10:43:03 INFO  com.example.etl.Transform - Total records: 1
+2026-12-29 10:43:03 INFO  com.example.etl.Transform - Total transformed NodeB: 25
+2026-12-29 10:43:03 INFO  com.example.etl.Transform - =======================================
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - ========== VALIDATION STARTED ==========
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - ========== DUPLICATE CHECK ==========
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - ========== VALIDATION RESULT ==========
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 1: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 2: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 3: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 4: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 5: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 6: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 7: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 8: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 9: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 10: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 11: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 12: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 13: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 14: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 15: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 16: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 17: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 18: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 19: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 20: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 21: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 22: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 23: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 24: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Record 1, NodeB 25: VALID
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - ========== VALIDATION SUMMARY ==========
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Total source records: 25
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Total valid records: 25
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Total invalid records: 0
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - Reconciliation check: PASSED
+2026-12-29 10:43:03 INFO  com.example.etl.Validation - ========================================
+2026-12-29 10:43:03 INFO  com.example.Main - ========== VALIDATION RESULT ==========
+2026-12-29 10:43:03 INFO  com.example.Main - Total source records: 25
+2026-12-29 10:43:03 INFO  com.example.Main - Total valid records: 25
+2026-12-29 10:43:03 INFO  com.example.Main - Total invalid records: 0
+2026-12-29 10:43:03 INFO  com.example.Main - Reconciliation check: PASSED
+2026-12-29 10:43:03 INFO  com.example.etl.Load - ========== LOAD STARTED ==========
+2026-12-29 10:43:03 INFO  com.example.etl.Load - Total source records: 25
+2026-12-29 10:43:03 INFO  com.example.etl.Load - Database transaction started
+2026-12-29 10:43:03 INFO  c.example.repository.NodeBRepository - Starting NodeB batch processing: 25 records
+2026-12-29 10:43:04 INFO  c.example.repository.NodeBRepository - NodeB batch processing completed: inserted=0, updated=0, skipped=25
+2026-12-29 10:43:04 WARN  c.e.r.InvalidNodeBRepository - No invalid NodeB data to save
+2026-12-29 10:43:04 INFO  com.example.etl.Load - All loading operations completed
+2026-12-29 10:43:04 INFO  com.example.etl.Load - Database transaction committed
+2026-12-29 10:43:04 INFO  c.example.repository.NodeBRepository - Total data currently in database: 25
+2026-12-29 10:43:04 INFO  com.example.etl.Load - ========== ETL EXECUTION SUMMARY ==========
+2026-12-29 10:43:04 INFO  com.example.etl.Load - Total source records       : 25
+2026-12-29 10:43:04 INFO  com.example.etl.Load - Total inserted records    : 0
+2026-12-29 10:43:04 INFO  com.example.etl.Load - Total updated records     : 0
+2026-12-29 10:43:04 INFO  com.example.etl.Load - Total skipped records     : 25
+2026-12-29 10:43:04 INFO  com.example.etl.Load - Total rejected records    : 0
+2026-12-29 10:43:04 INFO  com.example.etl.Load - -------------------------------------------
+2026-12-29 10:43:04 INFO  com.example.etl.Load - Total records handled     : 25
+2026-12-29 10:43:04 INFO  com.example.etl.Load - Total records in database : 25
+2026-12-29 10:43:04 INFO  com.example.etl.Load - ===========================================
+2026-12-29 10:43:04 INFO  com.example.etl.Load - ========== LOAD FINISHED ==========
+2026-12-29 10:43:04 INFO  com.example.Main - ========== ETL APPLICATION FINISHED ==========
+2026-12-29 10:43:04 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 10:43:04 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 10:43:04 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed
+2026-12-29 10:44:32 INFO  com.example.Main - ========== ETL APPLICATION STARTED ==========
+2026-12-29 10:44:32 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 10:44:37 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@12359a82
+2026-12-29 10:44:37 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 10:44:37 INFO  c.example.config.DatabaseConnection - Database Connection Created
+2026-12-29 10:44:38 INFO  com.example.config.JooqConfig - jOOQ DSLContext Created
+2026-12-29 10:44:38 INFO  com.example.database.CreateTable - Starting table creation
+2026-12-29 10:44:38 INFO  org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.18.2
+                                      
+2026-12-29 10:44:38 INFO  org.jooq.Constants - 
+
+jOOQ tip of the day: You don't *have to* map SQL results to POJOs if you're consuming XML or JSON in the end. Generate the XML or JSON directly in SQL, instead! https://blog.jooq.org/stop-mapping-stuff-in-your-middleware-use-sqls-xml-or-json-operators-instead/
+
+2026-12-29 10:44:38 WARN  o.j.i.D.logVersionSupport - Version mismatch         : Database version is older than what dialect MYSQL supports: 8.0.25. Consider https://www.jooq.org/download/support-matrix to see what jOOQ version and edition supports which RDBMS versions.
+2026-12-29 10:44:38 INFO  com.example.database.CreateTable - Main table rai_nodeb is ready
+2026-12-29 10:44:38 INFO  com.example.database.CreateTable - Invalid table rai_nodeb_invalid is ready
+2026-12-29 10:44:38 INFO  com.example.database.CreateTable - Table creation completed
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - ========== EXTRACTION SUMMARY ==========
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Total file lines: 608
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Total records: 1
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Expected columns per NodeB: 20
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - ========================================
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1 contains 30 NodeB data
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 1: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 2: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 3: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 4: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 5: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 6: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 7: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 8: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 9: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 10: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 11: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 12: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 13: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 14: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 15: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 16: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 17: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 18: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 19: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 20: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 21: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 22: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 23: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 24: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 25: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 26: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 27: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 28: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 29: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.etl.Extract - Record 1, NodeB 30: 20 of 20 attributes
+2026-12-29 10:44:38 INFO  com.example.Main - ========== EXTRACTION RESULT ==========
+2026-12-29 10:44:38 INFO  com.example.Main - Total file records: 1
+2026-12-29 10:44:38 INFO  com.example.Main - Total NodeB data: 30
+2026-12-29 10:44:38 INFO  com.example.Main - =======================================
+2026-12-29 10:44:38 INFO  com.example.etl.Transform - ========== TRANSFORM STARTED ==========
+2026-12-29 10:44:38 INFO  com.example.etl.Transform - Record 1 transformed: 30 NodeB data
+2026-12-29 10:44:38 INFO  com.example.etl.Transform - ========== TRANSFORM SUMMARY ==========
+2026-12-29 10:44:38 INFO  com.example.etl.Transform - Total records: 1
+2026-12-29 10:44:38 INFO  com.example.etl.Transform - Total transformed NodeB: 30
+2026-12-29 10:44:38 INFO  com.example.etl.Transform - =======================================
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - ========== VALIDATION STARTED ==========
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - ========== DUPLICATE CHECK ==========
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - ========== VALIDATION RESULT ==========
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 1: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 2: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 3: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 4: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 5: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 6: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 7: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 8: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 9: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 10: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 11: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 12: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 13: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 14: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 15: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 16: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 17: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 18: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 19: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 20: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 21: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 22: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 23: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 24: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 25: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 26: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 27: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 28: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 29: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Record 1, NodeB 30: VALID
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - ========== VALIDATION SUMMARY ==========
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Total source records: 30
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Total valid records: 30
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Total invalid records: 0
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - Reconciliation check: PASSED
+2026-12-29 10:44:38 INFO  com.example.etl.Validation - ========================================
+2026-12-29 10:44:38 INFO  com.example.Main - ========== VALIDATION RESULT ==========
+2026-12-29 10:44:38 INFO  com.example.Main - Total source records: 30
+2026-12-29 10:44:38 INFO  com.example.Main - Total valid records: 30
+2026-12-29 10:44:38 INFO  com.example.Main - Total invalid records: 0
+2026-12-29 10:44:38 INFO  com.example.Main - Reconciliation check: PASSED
+2026-12-29 10:44:38 INFO  com.example.etl.Load - ========== LOAD STARTED ==========
+2026-12-29 10:44:38 INFO  com.example.etl.Load - Total source records: 30
+2026-12-29 10:44:38 INFO  com.example.etl.Load - Database transaction started
+2026-12-29 10:44:38 INFO  c.example.repository.NodeBRepository - Starting NodeB batch processing: 30 records
+2026-12-29 10:44:39 INFO  c.example.repository.NodeBRepository - NodeB batch processing completed: inserted=5, updated=5, skipped=20
+2026-12-29 10:44:39 WARN  c.e.r.InvalidNodeBRepository - No invalid NodeB data to save
+2026-12-29 10:44:39 INFO  com.example.etl.Load - All loading operations completed
+2026-12-29 10:44:39 INFO  com.example.etl.Load - Database transaction committed
+2026-12-29 10:44:39 INFO  c.example.repository.NodeBRepository - Total data currently in database: 30
+2026-12-29 10:44:39 INFO  com.example.etl.Load - ========== ETL EXECUTION SUMMARY ==========
+2026-12-29 10:44:39 INFO  com.example.etl.Load - Total source records       : 30
+2026-12-29 10:44:39 INFO  com.example.etl.Load - Total inserted records    : 5
+2026-12-29 10:44:39 INFO  com.example.etl.Load - Total updated records     : 5
+2026-12-29 10:44:39 INFO  com.example.etl.Load - Total skipped records     : 20
+2026-12-29 10:44:39 INFO  com.example.etl.Load - Total rejected records    : 0
+2026-12-29 10:44:39 INFO  com.example.etl.Load - -------------------------------------------
+2026-12-29 10:44:39 INFO  com.example.etl.Load - Total records handled     : 30
+2026-12-29 10:44:39 INFO  com.example.etl.Load - Total records in database : 30
+2026-12-29 10:44:39 INFO  com.example.etl.Load - ===========================================
+2026-12-29 10:44:39 INFO  com.example.etl.Load - ========== LOAD FINISHED ==========
+2026-12-29 10:44:39 INFO  com.example.Main - ========== ETL APPLICATION FINISHED ==========
+2026-12-29 10:44:39 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-29 10:44:39 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-29 10:44:39 INFO  c.example.config.DatabaseConnection - Database Connection Pool Closed

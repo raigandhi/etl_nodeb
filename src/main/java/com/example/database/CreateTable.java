@@ -45,7 +45,14 @@ public class CreateTable {
                     .column("cn_operator_index", SQLDataType.TINYINT.nullable(false))
                     .column("dss_nodeb_flag", SQLDataType.BOOLEAN.nullable(false))
                     .column("administrative_state", SQLDataType.VARCHAR(50).nullable(false))
-                    .column("imported_at", SQLDataType.TIMESTAMP.defaultValue(DSL.currentTimestamp()))
+
+                    // New Column Created & Updated at
+                    .column("created_at", SQLDataType.TIMESTAMP.nullable(false))
+                    .column("updated_at", SQLDataType.TIMESTAMP.nullable(false))
+
+                    // New Column Last Loading Action
+                    .column("load_status", SQLDataType.VARCHAR(50).nullable(false))
+
                     .constraints(
                             DSL.constraint("pk_rai_nodeb").primaryKey("id"),
                             DSL.constraint("uq_rai_nodeb_nodeb_id").unique("nodeb_id")

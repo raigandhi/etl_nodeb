@@ -12,8 +12,6 @@ import com.example.model.RawData;
 import com.example.model.NodeBData;
 import com.example.model.ValidationResult;
 
-import com.example.repository.NodeBRepository;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,7 +31,7 @@ public class Main {
             CreateTable.createTable();
 
             // 2. Extract
-            List<String> records = Extract.extractRecords("input/DTE - Technical Test.txt");
+            List<String> records = Extract.extractRecords("input/IdempotencyTest/NodeB_Run_5.txt");
 
             // 3. Parse Records
             List<List<RawData>> allRecords = Extract.parseRecords(records);
@@ -71,12 +69,7 @@ public class Main {
             }
 
             // 6. Load
-            int totalProcessed = Load.loadData(validationResult);
-
-            logger.info("Total valid records processed: {}", totalProcessed);
-
-            // 7. Count current database records
-            NodeBRepository.countAll();
+            Load.loadData(validationResult);
 
             logger.info("========== ETL APPLICATION FINISHED ==========");
 
