@@ -156,7 +156,8 @@ public class Validation {
 
             if (entry.reasons().isEmpty()) {
                 validRecords.add(transformed);
-                logger.info("{}: VALID", transformed.sourceLocation());
+//                logger.info("{}: VALID", transformed.sourceLocation());
+                logger.debug("{}: VALID", transformed.sourceLocation());
 
             } else {
                 invalidRecords.add(new InvalidNodeBData(

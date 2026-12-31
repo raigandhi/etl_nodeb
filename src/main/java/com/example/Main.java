@@ -54,6 +54,7 @@ public class Main {
         long executionId = 0L;
         int totalNodeB = 0;
         int totalInvalid = 0;
+        int exitCode = 0;
 
         try {
             logger.info("========== ETL APPLICATION STARTED ==========");
@@ -109,11 +110,27 @@ public class Main {
             // 7. Load
             Load.loadData(validationResult, executionId);
 
-            // 8. Complete Execution History
+            // 8. Build validation error summary
+            String validationErrorMessage = null;
+
+            if (totalInvalid > 0) {
+
+                validationErrorMessage = validationResult.invalidRecords()
+                        .stream()
+                        .map(record -> String.join("; ", record.rejectionReasons()))
+                        .distinct()
+                        .reduce(
+                                "Validation rejected " + totalInvalid + " record(s): ",
+                                (summary, reason) -> summary + reason + "; "
+                        );
+            }
+
+            // 9. Complete Execution History
             ExecutionHistoryRepository.completeExecution(
                     executionId,
                     totalNodeB,
-                    totalInvalid
+                    totalInvalid,
+                    validationErrorMessage
             );
 
             logger.info("Execution ID {} completed successfully", executionId);
@@ -124,6 +141,7 @@ public class Main {
 
             logger.error("ETL Application Failed", e);
 
+            exitCode = 1;
             // Update execution history jika execution sudah dimulai
             if (executionId > 0) {
                 try {
@@ -144,5 +162,6 @@ public class Main {
         } finally {
             DatabaseConnection.close();
         }
+        System.exit(exitCode);
     }
 }

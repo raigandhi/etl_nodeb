@@ -1,3 +1,4 @@
+
 package com.example.repository;
 
 import com.example.config.JooqConfig;
@@ -29,7 +30,6 @@ public class ExecutionHistoryRepository {
 
                 DSLContext tx = DSL.using(configuration);
 
-                // Insert execution history
                 tx.insertInto(TABLE)
                         .columns(
                                 DSL.field("start_time"),
@@ -39,7 +39,6 @@ public class ExecutionHistoryRepository {
                         .values(DSL.currentTimestamp(), "RUNNING", 0, 0)
                         .execute();
 
-                // Mengambil generated ID pada koneksi transaksi yang sama
                 Object result = tx.fetchValue("SELECT LAST_INSERT_ID()");
                 return ((Number) result).longValue();
             });
@@ -62,7 +61,8 @@ public class ExecutionHistoryRepository {
     public static void completeExecution(
             long executionId,
             int totalProcessed,
-            int totalFailed
+            int totalFailed,
+            String errorMessage
     ) {
 
         try {
@@ -73,9 +73,8 @@ public class ExecutionHistoryRepository {
                     .set(DSL.field("execution_status"), "SUCCESS")
                     .set(DSL.field("total_processed_records"), totalProcessed)
                     .set(DSL.field("total_failed_records"), totalFailed)
-                    .set(DSL.field("error_message"), (String) null)
-                    .where(DSL.field("execution_id", SQLDataType.BIGINT).eq(executionId)
-                    )
+                    .set(DSL.field("error_message"), errorMessage)
+                    .where(DSL.field("execution_id", SQLDataType.BIGINT).eq(executionId))
                     .execute();
 
             if (updatedRows == 0) {
@@ -108,9 +107,7 @@ public class ExecutionHistoryRepository {
                     .set(DSL.field("total_processed_records"), totalProcessed)
                     .set(DSL.field("total_failed_records"), totalFailed)
                     .set(DSL.field("error_message"), errorMessage)
-
-                    .where(DSL.field("execution_id", SQLDataType.BIGINT).eq(executionId)
-                    )
+                    .where(DSL.field("execution_id", SQLDataType.BIGINT).eq(executionId))
                     .execute();
 
             if (updatedRows == 0) {

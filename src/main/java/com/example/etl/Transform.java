@@ -81,7 +81,8 @@ public class Transform {
                             location
                     ));
 
-                    logger.info("{}: TRANSFORM SUCCESS", location);
+//                    logger.info("{}: TRANSFORM SUCCESS", location);
+                    logger.debug("{}: TRANSFORM SUCCESS", location);
 
                 } else {
 
@@ -100,7 +101,8 @@ public class Transform {
 
             transformedRecords.add(nodeBList);
 
-            logger.info("Record {} transformed: {} successful, {} failed", i + 1, nodeBList.size(), failedCount);
+//            logger.info("Record {} transformed: {} successful, {} failed", i + 1, nodeBList.size(), failedCount);
+            logger.debug("Record {} transformed: {} successful, {} failed", i + 1, nodeBList.size(), failedCount);
         }
 
         int totalTransformed = transformedRecords.stream()

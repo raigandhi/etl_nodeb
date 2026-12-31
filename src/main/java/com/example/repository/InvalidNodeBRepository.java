@@ -25,7 +25,7 @@ public class InvalidNodeBRepository {
     ) {
 
         if (invalidList == null || invalidList.isEmpty()) {
-            logger.warn("No invalid NodeB data to save");
+            logger.debug("No invalid NodeB data to save");
             return 0;
         }
 

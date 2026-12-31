@@ -27,13 +27,6 @@ public class DatabaseConnection {
 
                 try (InputStream input =
                              new FileInputStream("config/application.properties")) {
-
-                    if (input == null) {
-                        throw new RuntimeException(
-                                "application.properties not found"
-                        );
-                    }
-
                     properties.load(input);
                 }
 

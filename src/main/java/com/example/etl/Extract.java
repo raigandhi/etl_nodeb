@@ -144,11 +144,13 @@ public class Extract {
 
             allRecords.add(nodeBList);
 
-            logger.info("Record {} contains {} NodeB data", i + 1, nodeBList.size());
+//            logger.info("Record {} contains {} NodeB data", i + 1, nodeBList.size());
+            logger.debug("Record {} contains {} NodeB data", i + 1, nodeBList.size());
 
             for (int j = 0; j < nodeBList.size(); j++) {
 
-                logger.info("Record {}, NodeB {}: {} of {} attributes", i + 1, j + 1, nodeBList.get(j).getColumnCount(), NODEB_COLUMNS.size());
+//                logger.info("Record {}, NodeB {}: {} of {} attributes", i + 1, j + 1, nodeBList.get(j).getColumnCount(), NODEB_COLUMNS.size());
+                logger.debug("Record {}, NodeB {}: {} of {} attributes", i + 1, j + 1, nodeBList.get(j).getColumnCount(), NODEB_COLUMNS.size());
             }
         }
 
