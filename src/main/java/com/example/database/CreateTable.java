@@ -108,7 +108,7 @@ public class CreateTable {
 
             // 3. Execution history table: rai_etl_execution_history
             dsl.createTableIfNotExists("rai_etl_execution_history")
-                    .column("execution_id", SQLDataType.BIGINT.identity(true).nullable(false))
+                    .column("execution_id", SQLDataType.VARCHAR(32).nullable(false))
                     .column("start_time", SQLDataType.TIMESTAMP.nullable(false))
                     .column("end_time", SQLDataType.TIMESTAMP)
                     .column("execution_status", SQLDataType.VARCHAR(20).nullable(false))
@@ -127,7 +127,7 @@ public class CreateTable {
 // 4. NodeB history table: rai_nodeb_history
             dsl.createTableIfNotExists("rai_nodeb_history")
                     .column("history_id", SQLDataType.BIGINT.identity(true).nullable(false))
-                    .column("execution_id", SQLDataType.BIGINT.nullable(false))
+                    .column("execution_id", SQLDataType.VARCHAR(32).nullable(false))
 
                     // NodeB attributes
                     .column("nodeb_name", SQLDataType.VARCHAR(255))

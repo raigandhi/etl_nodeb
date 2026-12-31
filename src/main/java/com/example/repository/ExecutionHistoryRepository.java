@@ -1,4 +1,3 @@
-
 package com.example.repository;
 
 import com.example.config.JooqConfig;
@@ -21,49 +20,46 @@ public class ExecutionHistoryRepository {
     private static final org.jooq.Table<?> TABLE =
             DSL.table("rai_etl_execution_history");
 
-    // 1. Membuat catatan eksekusi baru
-    public static long startExecution() {
+    // 1. Membuat catatan eksekusi baru menggunakan ID dari Redis
+    public static void startExecution(String executionId) {
+
+        if (executionId == null || executionId.isBlank()) {
+            throw new IllegalArgumentException("Execution ID cannot be null or blank");
+        }
 
         try {
 
-            Long executionId = dsl.<Long>transactionResult(configuration -> {
-
-                DSLContext tx = DSL.using(configuration);
-
-                tx.insertInto(TABLE)
-                        .columns(
-                                DSL.field("start_time"),
-                                DSL.field("execution_status"),
-                                DSL.field("total_processed_records"),
-                                DSL.field("total_failed_records"))
-                        .values(DSL.currentTimestamp(), "RUNNING", 0, 0)
-                        .execute();
-
-                Object result = tx.fetchValue("SELECT LAST_INSERT_ID()");
-                return ((Number) result).longValue();
-            });
-
-            if (executionId == null || executionId <= 0) {
-                throw new IllegalStateException("Failed to retrieve execution ID");
-            }
+            dsl.insertInto(TABLE)
+                    .columns(
+                            DSL.field("execution_id", SQLDataType.VARCHAR(32)),
+                            DSL.field("start_time"),
+                            DSL.field("execution_status"),
+                            DSL.field("total_processed_records"),
+                            DSL.field("total_failed_records")
+                    )
+                    .values(executionId, DSL.currentTimestamp(), "RUNNING", 0, 0)
+                    .execute();
 
             logger.info("Execution history created. Execution ID: {}", executionId);
-            return executionId;
 
         } catch (Exception e) {
 
-            logger.error("Failed to create execution history", e);
+            logger.error("Failed to create execution history: {}", executionId, e);
             throw new RuntimeException("Failed to start ETL execution history", e);
         }
     }
 
     // 2. Memperbarui catatan jika ETL berhasil
     public static void completeExecution(
-            long executionId,
+            String executionId,
             int totalProcessed,
             int totalFailed,
             String errorMessage
     ) {
+
+        if (executionId == null || executionId.isBlank()) {
+            throw new IllegalArgumentException("Execution ID cannot be null or blank");
+        }
 
         try {
 
@@ -74,7 +70,10 @@ public class ExecutionHistoryRepository {
                     .set(DSL.field("total_processed_records"), totalProcessed)
                     .set(DSL.field("total_failed_records"), totalFailed)
                     .set(DSL.field("error_message"), errorMessage)
-                    .where(DSL.field("execution_id", SQLDataType.BIGINT).eq(executionId))
+                    .where(
+                            DSL.field("execution_id", SQLDataType.VARCHAR(32))
+                                    .eq(executionId)
+                    )
                     .execute();
 
             if (updatedRows == 0) {
@@ -92,11 +91,15 @@ public class ExecutionHistoryRepository {
 
     // 3. Memperbarui catatan jika ETL gagal
     public static void failExecution(
-            long executionId,
+            String executionId,
             int totalProcessed,
             int totalFailed,
             String errorMessage
     ) {
+
+        if (executionId == null || executionId.isBlank()) {
+            throw new IllegalArgumentException("Execution ID cannot be null or blank");
+        }
 
         try {
 
@@ -107,7 +110,10 @@ public class ExecutionHistoryRepository {
                     .set(DSL.field("total_processed_records"), totalProcessed)
                     .set(DSL.field("total_failed_records"), totalFailed)
                     .set(DSL.field("error_message"), errorMessage)
-                    .where(DSL.field("execution_id", SQLDataType.BIGINT).eq(executionId))
+                    .where(
+                            DSL.field("execution_id", SQLDataType.VARCHAR(32))
+                                    .eq(executionId)
+                    )
                     .execute();
 
             if (updatedRows == 0) {

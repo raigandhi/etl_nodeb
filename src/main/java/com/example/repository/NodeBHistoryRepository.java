@@ -6,6 +6,7 @@ import com.example.model.InvalidNodeBData;
 
 import org.jooq.DSLContext;
 import org.jooq.impl.DSL;
+import org.jooq.impl.SQLDataType;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,7 +25,7 @@ public class NodeBHistoryRepository {
     // Menyimpan history untuk data valid
     public static int insertValidHistory(
             DSLContext tx,
-            long executionId,
+            String executionId,
             NodeBRepository.BatchResult batchResult
     ) {
 
@@ -57,7 +58,7 @@ public class NodeBHistoryRepository {
     // Menyimpan history untuk data rejected
     public static int insertInvalidHistory(
             DSLContext tx,
-            long executionId,
+            String executionId,
             java.util.List<InvalidNodeBData> invalidRecords
     ) {
 
@@ -80,14 +81,13 @@ public class NodeBHistoryRepository {
         }
 
         logger.info("Rejected NodeB history saved: {}", saved);
-
         return saved;
     }
 
     // Proses INSERT ke tabel history
     private static void insertHistory(
             DSLContext tx,
-            long executionId,
+            String executionId,
             NodeBData data,
             Map<String, String> rawData,
             String sourceLocation,
@@ -97,7 +97,7 @@ public class NodeBHistoryRepository {
     ) {
 
         tx.insertInto(TABLE)
-                .set(DSL.field("execution_id", Long.class), executionId)
+                .set(DSL.field("execution_id", SQLDataType.VARCHAR(32)), executionId)
                 .set(DSL.field("nodeb_name", String.class), data == null ? null : data.nodebName())
                 .set(DSL.field("nodeb_id", Long.class), data == null ? null : data.nodebId())
                 .set(DSL.field("nodeb_id_raw", String.class), data == null ? null : data.nodebIdRaw())
@@ -124,7 +124,6 @@ public class NodeBHistoryRepository {
                 .set(DSL.field("rejection_reason", String.class), rejectionReason)
                 .set(DSL.field("source_location", String.class), sourceLocation)
                 .set(DSL.field("raw_data", String.class), serializeRawData(rawData))
-
                 .execute();
     }
 

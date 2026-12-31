@@ -23,6 +23,12 @@ dependencies {
     // Logging
     implementation("org.slf4j:slf4j-api:2.0.16")
     runtimeOnly("ch.qos.logback:logback-classic:1.4.11")
+
+    // Redis client
+    implementation("redis.clients:jedis:5.1.2")
+
+    // JSON serialization untuk Redis Cache
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.18.3")
 }
 
 application {mainClass.set("com.example.Main") }

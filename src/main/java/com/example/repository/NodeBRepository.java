@@ -231,12 +231,74 @@ public class NodeBRepository {
             int total = dsl.fetchCount(TABLE);
 
             logger.info("Total data currently in database: {}", total);
-
             return total;
 
         } catch (Exception e) {
             logger.error("Failed to count NodeB data", e);
             throw new RuntimeException("Failed to count NodeB data", e);
+        }
+    }
+
+
+    // Mengambil data NodeB berdasarkan ID dari MySQL
+    public static NodeBData findById(Long nodebId) {
+
+        if (nodebId == null) {
+            throw new IllegalArgumentException("NodeB ID cannot be null");
+
+        }
+
+        DSLContext dsl = JooqConfig.getDSLContext();
+
+        try {
+
+            Record record = dsl.select()
+                    .from(TABLE)
+                    .where(
+                            DSL.field("nodeb_id", Long.class)
+                                    .eq(nodebId)
+                    )
+                    .fetchOne();
+
+            // Data tidak ditemukan di MySQL
+            if (record == null) {
+                logger.debug("NodeB ID {} not found in MySQL", nodebId);
+                return null;
+
+            }
+
+            // Mengubah hasil query menjadi objek NodeBData
+            return new NodeBData(
+                    record.get("nodeb_name", String.class),
+                    record.get("nodeb_id", Long.class),
+                    record.get("subrack_no", Integer.class),
+                    record.get("subrack_name", String.class),
+                    record.get("slot_no", Integer.class),
+                    record.get("subsystem_no", Integer.class),
+                    record.get("iub_trans_bearer_type", String.class),
+                    record.get("ip_trans_apart_ind", String.class),
+                    record.get("iub_trans_delay", Integer.class),
+                    record.get("satellite_trans_ind", Boolean.class),
+                    record.get("nodeb_protocol_version", String.class),
+                    record.get("resource_management_mode", String.class),
+                    record.get("nodeb_trace_switch", Boolean.class),
+                    record.get("nodeb_host_type", String.class),
+                    record.get("peer_rnc_id", Long.class),
+                    record.get("peer_nodeb_id", Long.class),
+                    record.get("sharing_type_of_nodeb", String.class),
+                    record.get("cn_operator_index", Integer.class),
+                    record.get("dss_nodeb_flag", Boolean.class),
+                    record.get("administrative_state", String.class),
+
+                    // Nilai asli tidak tersedia di tabel MySQL.
+                    // Gunakan representasi String dari NodeB ID.
+                    String.valueOf(nodebId)
+            );
+
+        } catch (Exception e) {
+            logger.error("Failed to find NodeB in MySQL. ID: {}", nodebId, e);
+            throw new RuntimeException("Failed to retrieve NodeB data from MySQL", e);
+
         }
     }
 }
