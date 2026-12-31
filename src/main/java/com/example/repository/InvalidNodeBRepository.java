@@ -1,3 +1,4 @@
+
 package com.example.repository;
 
 import com.example.model.InvalidNodeBData;
@@ -10,6 +11,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class InvalidNodeBRepository {
 
@@ -32,12 +35,16 @@ public class InvalidNodeBRepository {
 
             for (InvalidNodeBData invalid : invalidList) {
 
-                // Mengambil data invalid
+                // 1. Mengambil data NodeB hasil transformasi
                 NodeBData data = invalid.data();
 
-                // Menggabungkan seluruh alasan penolakan
+                // 2. Mengubah raw data menjadi teks
+                String rawData = serializeRawData(invalid.rawData());
+
+                // 3. Menggabungkan alasan penolakan
                 String rejectionReason = String.join("; ", invalid.rejectionReasons());
 
+                // 4. Menyimpan data invalid ke database
                 tx.insertInto(DSL.table("rai_nodeb_invalid"))
                         .columns(
                                 DSL.field("nodeb_name"),
@@ -60,7 +67,14 @@ public class InvalidNodeBRepository {
                                 DSL.field("sharing_type_of_nodeb"),
                                 DSL.field("cn_operator_index"),
                                 DSL.field("dss_nodeb_flag"),
+
                                 DSL.field("administrative_state"),
+
+                                // Kolom tambahan
+                                DSL.field("raw_data"),
+                                DSL.field("source_location"),
+                                DSL.field("rejection_stage"),
+
                                 DSL.field("rejection_reason")
                         )
                         .values(
@@ -85,20 +99,39 @@ public class InvalidNodeBRepository {
                                 data == null ? null : data.cnOperatorIndex(),
                                 data == null ? null : data.dssNodebFlag(),
                                 data == null ? null : data.administrativeState(),
+
+                                // Nilai kolom tambahan
+                                rawData,
+                                invalid.sourceLocation(),
+                                invalid.rejectionStage().name(),
+
                                 rejectionReason
                         )
                         .execute();
             }
 
             logger.info("Invalid data insertion completed: {} records saved", invalidList.size());
-
             return invalidList.size();
 
         } catch (Exception e) {
 
             logger.error("Failed to insert invalid NodeB data", e);
-
             throw new RuntimeException("Failed to save invalid NodeB data", e);
         }
+    }
+
+    // Mengubah Map raw data menjadi teks
+    private static String serializeRawData(Map<String, String> rawData) {
+
+        if (rawData == null || rawData.isEmpty()) {
+            return null;
+        }
+
+        return rawData.entrySet()
+                .stream()
+                .map(entry ->
+                        entry.getKey() + "=" + entry.getValue()
+                )
+                .collect(Collectors.joining("\n"));
     }
 }

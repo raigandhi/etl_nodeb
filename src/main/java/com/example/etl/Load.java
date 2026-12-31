@@ -4,6 +4,7 @@ import com.example.config.JooqConfig;
 import com.example.model.ValidationResult;
 import com.example.repository.NodeBRepository;
 import com.example.repository.InvalidNodeBRepository;
+import com.example.repository.NodeBHistoryRepository;
 
 import org.jooq.DSLContext;
 import org.jooq.impl.DSL;
@@ -11,57 +12,77 @@ import org.jooq.impl.DSL;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.List;
+
 public class Load {
 
     private static final Logger logger =
             LoggerFactory.getLogger(Load.class);
 
     // Mengatur seluruh proses Load dalam satu transaksi
-    public static int loadData(ValidationResult validationResult) {
+    public static int loadData(
+            ValidationResult validationResult,
+            long executionId
+    ) {
 
         if (validationResult == null) {
             throw new IllegalArgumentException("Validation result cannot be null");
         }
 
         logger.info("========== LOAD STARTED ==========");
+        logger.info("Execution ID: {}", executionId);
 
         int totalValid = validationResult.validRecords().size();
         int totalInvalid = validationResult.invalidRecords().size();
         int totalSource = totalValid + totalInvalid;
 
-        // Menyiapkan tempat untuk menyimpan hasil proses
         NodeBRepository.BatchResult[] batchResult = {
-                new NodeBRepository.BatchResult(0, 0, 0)
+                new NodeBRepository.BatchResult(0, 0, 0, List.of())
         };
 
         int[] savedInvalid = {0};
-
-        DSLContext dsl = JooqConfig.getDSLContext();
 
         try {
 
             logger.info("Total source records: {}", totalSource);
 
-            // Membuka satu transaksi untuk seluruh proses Load
-            dsl.transaction(configuration -> {
+            DSLContext dsl = JooqConfig.getDSLContext();
 
-                DSLContext tx = DSL.using(configuration);
+            // 1. Menjalankan seluruh operasi dalam satu transaksi
+            try {
 
-                logger.info("Database transaction started");
+                dsl.transaction(configuration -> {
 
-                // 1. Memproses data valid
-                batchResult[0] = NodeBRepository.processBatch(tx, validationResult.validRecords());
+                    DSLContext tx = DSL.using(configuration);
 
-                // 2. Menyimpan data invalid
-                savedInvalid[0] = InvalidNodeBRepository.insertBatch(tx, validationResult.invalidRecords());
+                    logger.info("Database transaction started");
 
-                logger.info("All loading operations completed");
-            });
+                    // 1. Memproses data valid ke tabel utama
+                    batchResult[0] = NodeBRepository.processBatch(tx, validationResult.validRecords());
 
-            // Sampai di sini transaksi sudah berhasil COMMIT
+                    // 2. Menyimpan data invalid
+                    savedInvalid[0] = InvalidNodeBRepository.insertBatch(tx, validationResult.invalidRecords());
 
+                    // 3. Menyimpan history data valid
+                    NodeBHistoryRepository.insertValidHistory(tx, executionId, batchResult[0]);
+
+                    // 4. Menyimpan history data invalid
+                    NodeBHistoryRepository.insertInvalidHistory(tx, executionId, validationResult.invalidRecords());
+
+                    logger.info("All loading operations completed");
+
+                });
+
+            } catch (Exception e) {
+
+                logger.error("LOAD TRANSACTION FAILED. Rollback was triggered.", e);
+                throw new RuntimeException("Failed during database transaction", e);
+            }
+
+            // 2. Transaksi sudah berhasil COMMIT
             logger.info("Database transaction committed");
 
+            // 3. Menghitung hasil operasi
             int inserted = batchResult[0].inserted();
             int updated = batchResult[0].updated();
             int skipped = batchResult[0].skipped();
@@ -69,27 +90,34 @@ public class Load {
 
             int totalHandled = inserted + updated + skipped + rejected;
 
-            // Menghitung jumlah data utama setelah transaksi berhasil
-            int totalDatabase = NodeBRepository.countAll();
+            // 4. Mengambil jumlah data setelah commit
+            try {
 
-            // Menampilkan ringkasan
-            showLoadSummary(
-                    totalSource,
-                    inserted,
-                    updated,
-                    skipped,
-                    rejected,
-                    totalHandled,
-                    totalDatabase
-            );
+                int totalDatabase = NodeBRepository.countAll();
 
-            logger.info("========== LOAD FINISHED ==========");
-            return totalHandled;
+                showLoadSummary(
+                        totalSource,
+                        inserted,
+                        updated,
+                        skipped,
+                        rejected,
+                        totalHandled,
+                        totalDatabase
+                );
+
+                logger.info("========== LOAD FINISHED ==========");
+                return totalHandled;
+
+            } catch (Exception e) {
+
+                logger.error("POST-COMMIT PROCESS FAILED. Database transaction was already committed.", e);
+                throw new RuntimeException("Load committed, but post-commit processing failed", e);
+            }
 
         } catch (Exception e) {
 
-            // Jika terjadi kegagalan, transaksi akan di-ROLLBACK oleh jOOQ
-            logger.error("LOAD PROCESS FAILED. Database transaction rolled back.", e);
+            // Menangani kegagalan mendapatkan DSLContext atau kegagalan lainnya
+            // yang tidak ditangani oleh blok internal.
             throw new RuntimeException("Failed to load ETL data", e);
         }
     }
@@ -107,13 +135,13 @@ public class Load {
 
         logger.info("========== ETL EXECUTION SUMMARY ==========");
         logger.info("Total source records       : {}", totalSource);
-        logger.info("Total inserted records    : {}", inserted);
-        logger.info("Total updated records     : {}", updated);
-        logger.info("Total skipped records     : {}", skipped);
-        logger.info("Total rejected records    : {}", rejected);
+        logger.info("Total inserted records     : {}", inserted);
+        logger.info("Total updated records      : {}", updated);
+        logger.info("Total skipped records      : {}", skipped);
+        logger.info("Total rejected records     : {}", rejected);
         logger.info("-------------------------------------------");
-        logger.info("Total records handled     : {}", totalHandled);
-        logger.info("Total records in database : {}", totalDatabase);
+        logger.info("Total records handled      : {}", totalHandled);
+        logger.info("Total records in database  : {}", totalDatabase);
         logger.info("===========================================");
     }
 }

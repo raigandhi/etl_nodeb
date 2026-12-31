@@ -2,6 +2,7 @@ package com.example.repository;
 
 import com.example.config.JooqConfig;
 import com.example.model.NodeBData;
+import com.example.model.TransformedNodeB;
 
 import org.jooq.DSLContext;
 import org.jooq.Record;
@@ -26,28 +27,41 @@ public class NodeBRepository {
     public record BatchResult(
             int inserted,
             int updated,
-            int skipped
+            int skipped,
+            List<NodeBLoadResult> recordResults
+    ) {
+        public BatchResult {
+            recordResults = List.copyOf(recordResults);
+        }
+    }
+
+    public record NodeBLoadResult(
+            TransformedNodeB transformedNodeB,
+            String status
     ) {}
 
     // Memproses data menggunakan transaction dari Load.java
     public static BatchResult processBatch(
             DSLContext tx,
-            List<NodeBData> nodeBList
+            List<TransformedNodeB> nodeBList
     ) {
 
         if (nodeBList == null || nodeBList.isEmpty()) {
             logger.warn("No valid NodeB data to process");
-            return new BatchResult(0, 0, 0);
+            return new BatchResult(0, 0, 0, List.of());
         }
 
         int inserted = 0;
         int updated = 0;
         int skipped = 0;
 
-        logger.info("Starting NodeB batch processing: {} records",
-                nodeBList.size());
+        List<NodeBLoadResult> recordResults = new java.util.ArrayList<>();
 
-        for (NodeBData data : nodeBList) {
+        logger.info("Starting NodeB batch processing: {} records", nodeBList.size());
+
+        for (TransformedNodeB transformed : nodeBList) {
+
+            NodeBData data = transformed.data();
 
             // Cari data berdasarkan NodeB ID
             Record existing = tx.select()
@@ -56,11 +70,14 @@ public class NodeBRepository {
                             .eq(data.nodebId()))
                     .fetchOne();
 
+            String status;
+
             // 1. Jika NodeB ID belum ada, INSERT
             if (existing == null) {
 
                 insertRecord(tx, data);
                 inserted++;
+                status = "INSERT";
 
                 logger.debug("NodeB ID {} inserted", data.nodebId());
 
@@ -71,6 +88,7 @@ public class NodeBRepository {
 
                     updateRecord(tx, data);
                     updated++;
+                    status = "UPDATE";
 
                     logger.debug("NodeB ID {} updated", data.nodebId());
 
@@ -79,15 +97,26 @@ public class NodeBRepository {
                     // 3. Jika data sama, SKIP
                     markAsSkipped(tx, data.nodebId());
                     skipped++;
+                    status = "SKIP";
 
                     logger.debug("NodeB ID {} skipped", data.nodebId());
                 }
             }
+
+            // Simpan hasil pemrosesan setiap record
+            recordResults.add(new NodeBLoadResult(transformed, status));
         }
 
         logger.info("NodeB batch processing completed: inserted={}, updated={}, skipped={}", inserted, updated, skipped);
-        return new BatchResult(inserted, updated, skipped);
+
+        return new BatchResult(
+                inserted,
+                updated,
+                skipped,
+                recordResults
+        );
     }
+
 
     // INSERT data baru
     private static void insertRecord(

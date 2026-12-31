@@ -1,8 +1,12 @@
+
 package com.example.etl;
 
 import com.example.model.NodeBData;
+import com.example.model.TransformedNodeB;
 import com.example.model.InvalidNodeBData;
 import com.example.model.ValidationResult;
+import com.example.model.TransformResult;
+import com.example.model.RejectionStage;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,90 +21,90 @@ public class Validation {
     private static final Logger logger =
             LoggerFactory.getLogger(Validation.class);
 
-    // Menyimpan data beserta lokasi dan alasan invalid
     private record ValidationEntry(
-            NodeBData data,
-            String location,
+            TransformedNodeB transformedNodeB,
             List<String> reasons
     ) {}
 
-    public static ValidationResult validateRecords(
-            List<List<NodeBData>> allRecords) {
+    public static ValidationResult validateRecords(TransformResult transformResult) {
 
-        List<NodeBData> validRecords = new ArrayList<>();
-        List<InvalidNodeBData> invalidRecords = new ArrayList<>();
+        List<TransformedNodeB> validRecords = new ArrayList<>();
+
+        // Menampung invalid dari Transform dan Validation
+        List<InvalidNodeBData> invalidRecords = new ArrayList<>(transformResult.invalidRecords());
+
         List<ValidationEntry> entries = new ArrayList<>();
 
-        // Mengelompokkan data berdasarkan NodeB ID
         Map<Long, List<ValidationEntry>> nodeBIdGroups = new LinkedHashMap<>();
 
-        int totalNodeB = 0;
+        int totalNodeB = transformResult.invalidRecords().size();
 
         logger.info("========== VALIDATION STARTED ==========");
 
-        // TAHAP 1: Validasi atribut masing-masing data
+        // TAHAP 1: Validasi atribut
+        List<List<TransformedNodeB>> allRecords =
+                transformResult.transformedRecords();
+
         for (int i = 0; i < allRecords.size(); i++) {
 
-            List<NodeBData> nodeBList = allRecords.get(i);
+            List<TransformedNodeB> nodeBList = allRecords.get(i);
 
             for (int j = 0; j < nodeBList.size(); j++) {
 
-                NodeBData data = nodeBList.get(j);
-                totalNodeB++;
+                TransformedNodeB transformed = nodeBList.get(j);
+                NodeBData data = transformed.data();
 
-                String location = "Record " + (i + 1) + ", NodeB " + (j + 1);
+                totalNodeB++;
 
                 List<String> reasons = new ArrayList<>();
 
-                if (data == null) {
-                    reasons.add("NodeB data is null");
+                // 1. Validasi NodeB Name
+                validateString(data.nodebName(), "NodeB Name", reasons);
 
-                } else {
+                // 2. Validasi NodeB ID
+                if (data.nodebIdRaw() == null
+                        || data.nodebIdRaw().isBlank()) {
+                    reasons.add("NodeB ID is null or empty");
 
-                    // 1. Validasi NodeB Name
-                    validateString(data.nodebName(), "NodeB Name", reasons);
-
-                    // 2. Validasi NodeB ID
-                    if (data.nodebIdRaw() == null
-                            || data.nodebIdRaw().isBlank()) {
-                        reasons.add("NodeB ID is null or empty");
-
-                    } else if (data.nodebId() == null) {
-                        reasons.add("NodeB ID is not a valid number: " + data.nodebIdRaw());
-                    }
-
-                    // 3. Validasi Administrative State
-                    validateString(data.administrativeState(), "Administrative state", reasons);
-
-                    // 4. Validasi atribut wajib lainnya
-                    validateString(data.subrackName(), "Subrack name", reasons);
-                    validateString(data.iubTransBearerType(), "IUB Trans Bearer Type", reasons);
-                    validateString(data.nodebProtocolVersion(), "NodeB Protocol Version", reasons);
-                    validateString(data.resourceManagementMode(), "Resource Management Mode", reasons);
-                    validateString(data.nodebHostType(), "NodeB Host Type", reasons);
-                    validateString(data.sharingTypeOfNodeb(), "Sharing Type Of NodeB", reasons);
-                    validateTinyInt(data.subrackNo(), "Subrack No.", reasons);
-                    validateTinyInt(data.slotNo(), "Slot No.", reasons);
-                    validateTinyInt(data.subsystemNo(), "Subsystem No.", reasons);
-                    validateTinyInt(data.iubTransDelay(), "IUB Trans Delay", reasons);
-                    validateTinyInt(data.cnOperatorIndex(), "Cn Operator Index", reasons);
-                    validateRequired(data.satelliteTransInd(), "Satellite Trans Ind", reasons);
-                    validateRequired(data.nodebTraceSwitch(), "NodeB Trace Switch", reasons);
-                    validateRequired(data.dssNodebFlag(), "DSS NodeB Flag", reasons);
+                } else if (data.nodebId() == null) {
+                    reasons.add("NodeB ID is not a valid number: " + data.nodebIdRaw());
                 }
 
-                ValidationEntry entry = new ValidationEntry(data, location, reasons);
+                // 3. Validasi Administrative State
+                validateString(data.administrativeState(), "Administrative state", reasons
+                );
+
+                // 4. Validasi atribut wajib
+                validateString(data.subrackName(), "Subrack name", reasons);
+                validateString(data.iubTransBearerType(), "IUB Trans Bearer Type", reasons);
+                validateString(data.nodebProtocolVersion(), "NodeB Protocol Version", reasons);
+                validateString(data.resourceManagementMode(), "Resource Management Mode", reasons);
+                validateString(data.nodebHostType(), "NodeB Host Type", reasons);
+                validateString(data.sharingTypeOfNodeb(), "Sharing Type Of NodeB", reasons);
+
+                // 5. Validasi TINYINT
+                validateTinyInt(data.subrackNo(), "Subrack No.", reasons);
+                validateTinyInt(data.slotNo(), "Slot No.", reasons);
+                validateTinyInt(data.subsystemNo(), "Subsystem No.", reasons);
+                validateTinyInt(data.iubTransDelay(), "IUB Trans Delay", reasons);
+                validateTinyInt(data.cnOperatorIndex(), "Cn Operator Index", reasons);
+
+                // 6. Validasi boolean wajib
+                validateRequired(data.satelliteTransInd(), "Satellite Trans Ind", reasons);
+                validateRequired(data.nodebTraceSwitch(), "NodeB Trace Switch", reasons);
+                validateRequired(data.dssNodebFlag(), "DSS NodeB Flag", reasons);
+
+                ValidationEntry entry = new ValidationEntry(transformed, reasons);
 
                 entries.add(entry);
 
-                // Hanya NodeB ID numerik yang bisa dikelompokkan
-                if (data != null && data.nodebId() != null) {
+                if (data.nodebId() != null) {
                     nodeBIdGroups.computeIfAbsent(data.nodebId(), key -> new ArrayList<>()).add(entry);
                 }
             }
         }
 
-        // TAHAP 2: Pemeriksaan duplikat NodeB ID
+        // TAHAP 2: Pemeriksaan duplikat
         logger.info("========== DUPLICATE CHECK ==========");
 
         for (Map.Entry<Long, List<ValidationEntry>> group
@@ -113,14 +117,15 @@ public class Validation {
                 continue;
             }
 
-            // Bandingkan seluruh atribut dengan data pertama
-            NodeBData firstData = duplicates.get(0).data();
+            NodeBData firstData = duplicates.get(0).transformedNodeB().data();
 
             boolean identical = true;
 
             for (int i = 1; i < duplicates.size(); i++) {
 
-                if (!firstData.equals(duplicates.get(i).data())) {
+                NodeBData currentData = duplicates.get(i).transformedNodeB().data();
+
+                if (!firstData.equals(currentData)) {
                     identical = false;
                     break;
                 }
@@ -129,36 +134,40 @@ public class Validation {
             if (identical) {
                 logger.info("NodeB ID {} found {} identical records", nodeBId, duplicates.size());
 
-                // Data pertama dipertahankan.
-                // Data berikutnya ditandai sebagai duplikat identik.
                 for (int i = 1; i < duplicates.size(); i++) {
-
                     duplicates.get(i).reasons().add("Duplicate identical NodeB ID: " + nodeBId);
                 }
 
             } else {
                 logger.warn("NodeB ID {} has conflicting records: {} records", nodeBId, duplicates.size());
 
-                // Semua data dengan ID ini ditandai konflik
                 for (ValidationEntry entry : duplicates) {
-
                     entry.reasons().add("Conflicting data detected for NodeB ID: " + nodeBId);
                 }
             }
         }
 
-        // TAHAP 3: Memisahkan data valid dan invalid
+        // TAHAP 3: Memisahkan valid dan invalid
         logger.info("========== VALIDATION RESULT ==========");
 
         for (ValidationEntry entry : entries) {
 
+            TransformedNodeB transformed = entry.transformedNodeB();
+
             if (entry.reasons().isEmpty()) {
-                validRecords.add(entry.data());
-                logger.info("{}: VALID", entry.location());
+                validRecords.add(transformed);
+                logger.info("{}: VALID", transformed.sourceLocation());
 
             } else {
-                invalidRecords.add(new InvalidNodeBData(entry.data(), entry.reasons()));
-                logger.warn("{}: INVALID - {}", entry.location(), String.join("; ", entry.reasons()));
+                invalidRecords.add(new InvalidNodeBData(
+                        transformed.rawData(),
+                        transformed.data(),
+                        transformed.sourceLocation(),
+                        RejectionStage.VALIDATION,
+                        entry.reasons()
+                ));
+
+                logger.warn("{}: INVALID - {}", transformed.sourceLocation(), String.join("; ", entry.reasons()));
             }
         }
 
@@ -166,8 +175,15 @@ public class Validation {
         logger.info("Total source records: {}", totalNodeB);
         logger.info("Total valid records: {}", validRecords.size());
         logger.info("Total invalid records: {}", invalidRecords.size());
-        logger.info("Reconciliation check: {}", totalNodeB == validRecords.size() + invalidRecords.size() ? "PASSED" : "FAILED");
+
+        boolean reconciliationPassed = totalNodeB == validRecords.size() + invalidRecords.size();
+
+        logger.info("Reconciliation check: {}", reconciliationPassed ? "PASSED" : "FAILED");
         logger.info("========================================");
+
+        if (!reconciliationPassed) {
+            throw new IllegalStateException("Validation reconciliation failed");
+        }
 
         return new ValidationResult(validRecords, invalidRecords);
     }

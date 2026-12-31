@@ -71,6 +71,12 @@ public class Extract {
                 records.add(currentRecord.toString());
             }
 
+            // Periksa apakah file kosong.
+            if (totalLines == 0) {
+                throw new IllegalArgumentException(
+                        "Source file is empty: " + filePath
+                );
+            }
             logger.info("========== EXTRACTION SUMMARY ==========");
             logger.info("Total file lines: {}", totalLines);
             logger.info("Total records: {}", records.size());
@@ -78,13 +84,12 @@ public class Extract {
             logger.info("========================================");
 
         } catch (IOException e) {
-            logger.error("Failed to read TXT file: {}", filePath, e);
-            throw new RuntimeException("Extraction failed", e);
+            logger.error("Failed to read source file: {}. Cause: {}", filePath, e.getMessage(), e);
+            throw new RuntimeException("Extraction failed. Unable to read source file: " + filePath, e);
         }
 
         return records;
     }
-
 
 
     public static List<List<RawData>> parseRecords(List<String> records) {
@@ -128,14 +133,6 @@ public class Extract {
                 }
 
                 if (NODEB_COLUMNS.contains(columnName)) {
-
-                    // Menghapus tanda kutip pada nilai teks
-                    if (value.startsWith("\"") && value.endsWith("\"")
-                            && value.length() >= 2) {
-
-                        value = value.substring(1, value.length() - 1);
-                    }
-
                     currentNodeB.addAttribute(columnName, value);
                 }
             }
@@ -153,6 +150,12 @@ public class Extract {
 
                 logger.info("Record {}, NodeB {}: {} of {} attributes", i + 1, j + 1, nodeBList.get(j).getColumnCount(), NODEB_COLUMNS.size());
             }
+        }
+
+        int totalNodeB = allRecords.stream().mapToInt(List::size).sum();
+
+        if (totalNodeB == 0) {
+            throw new IllegalArgumentException("No NodeB data found in source file");
         }
 
         return allRecords;

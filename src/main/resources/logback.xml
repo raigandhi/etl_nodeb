@@ -1,47 +1,33 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 
 <configuration>
 
-    <!-- Menampilkan log ke console -->
     <appender name="CONSOLE"
               class="ch.qos.logback.core.ConsoleAppender">
 
         <encoder>
-            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n</pattern>
+            <pattern>
+                %d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n
+            </pattern>
         </encoder>
 
     </appender>
 
-    <!-- Menyimpan log ke file dengan rotasi otomatis -->
     <appender name="FILE"
-              class="ch.qos.logback.core.rolling.RollingFileAppender">
+              class="ch.qos.logback.core.FileAppender">
 
         <file>logs/etl.log</file>
 
-        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
-
-            <!-- Format nama file arsip -->
-            <fileNamePattern>logs/etl-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
-
-            <!-- Maksimal ukuran satu file sebelum rotasi -->
-            <maxFileSize>10MB</maxFileSize>
-
-            <!-- Menyimpan arsip selama 30 hari -->
-            <maxHistory>30</maxHistory>
-
-            <!-- Maksimal total ukuran arsip -->
-            <totalSizeCap>1GB</totalSizeCap>
-
-        </rollingPolicy>
+        <append>true</append>
 
         <encoder>
-            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n</pattern>
+            <pattern>
+                %d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n
+            </pattern>
         </encoder>
 
     </appender>
 
-    <!-- Konfigurasi root logger -->
     <root level="INFO">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="FILE"/>

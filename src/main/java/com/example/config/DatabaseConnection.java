@@ -6,7 +6,9 @@ import com.zaxxer.hikari.HikariDataSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.FileInputStream;
 import java.io.InputStream;
+
 import java.util.Properties;
 
 public class DatabaseConnection {
@@ -24,9 +26,7 @@ public class DatabaseConnection {
                 Properties properties = new Properties();
 
                 try (InputStream input =
-                             DatabaseConnection.class
-                                     .getClassLoader()
-                                     .getResourceAsStream("application.properties")) {
+                             new FileInputStream("config/application.properties")) {
 
                     if (input == null) {
                         throw new RuntimeException(

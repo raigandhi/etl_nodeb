@@ -1,5 +1,6 @@
 plugins {
     id("application")
+    id("com.github.johnrengelman.shadow") version "8.1.1"
 }
 
 group = "com.example"
@@ -25,3 +26,15 @@ dependencies {
 }
 
 application {mainClass.set("com.example.Main") }
+
+tasks.shadowJar {
+    archiveBaseName.set("ETL-Application")
+    archiveVersion.set("1.0")
+    archiveClassifier.set("")
+
+    manifest {
+        attributes(
+            "Main-Class" to "com.example.Main"
+        )
+    }
+}

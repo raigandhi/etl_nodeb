@@ -3,7 +3,7 @@ package com.example.model;
 import java.util.List;
 
 public record ValidationResult(
-        List<NodeBData> validRecords,
+        List<TransformedNodeB> validRecords,
         List<InvalidNodeBData> invalidRecords
 ) {
     public ValidationResult {
